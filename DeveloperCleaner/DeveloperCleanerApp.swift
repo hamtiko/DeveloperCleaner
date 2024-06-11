@@ -11,7 +11,7 @@ import SwiftUI
 struct DeveloperCleanerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(viewModel: ContentViewModel())
         }
     }
 }

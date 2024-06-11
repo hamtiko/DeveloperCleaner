@@ -14,6 +14,16 @@
 		98F3F7A92C18E5F000190545 /* DeveloperCleanerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7A82C18E5F000190545 /* DeveloperCleanerTests.swift */; };
 		98F3F7B32C18E5F000190545 /* DeveloperCleanerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7B22C18E5F000190545 /* DeveloperCleanerUITests.swift */; };
 		98F3F7B52C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7B42C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift */; };
+		98F3F7C22C18E72700190545 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C12C18E72700190545 /* ContentViewModel.swift */; };
+		98F3F7C52C18E74800190545 /* ProcessWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C32C18E74800190545 /* ProcessWrapper.swift */; };
+		98F3F7CD2C18E75200190545 /* AnyExecutor+DI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */; };
+		98F3F7CE2C18E75200190545 /* RuntimesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7CB2C18E75200190545 /* RuntimesManager.swift */; };
+		98F3F7CF2C18E75200190545 /* AnySimulatorManager+DI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */; };
+		98F3F7D02C18E75200190545 /* AnyRuntimesManager+DI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */; };
+		98F3F7D12C18E75200190545 /* SimulatorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7CA2C18E75200190545 /* SimulatorManager.swift */; };
+		98F3F7D42C18E75E00190545 /* AnyExecutorMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */; };
+		98F3F7D62C18E76600190545 /* SimulatorManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7D52C18E76600190545 /* SimulatorManagerTests.swift */; };
+		98F3F7D92C18E80F00190545 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 98F3F7D82C18E80F00190545 /* ComposableArchitecture */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +55,15 @@
 		98F3F7AE2C18E5F000190545 /* DeveloperCleanerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeveloperCleanerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98F3F7B22C18E5F000190545 /* DeveloperCleanerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerUITests.swift; sourceTree = "<group>"; };
 		98F3F7B42C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		98F3F7C12C18E72700190545 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
+		98F3F7C32C18E74800190545 /* ProcessWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessWrapper.swift; sourceTree = "<group>"; };
+		98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnyExecutor+DI.swift"; sourceTree = "<group>"; };
+		98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnySimulatorManager+DI.swift"; sourceTree = "<group>"; };
+		98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnyRuntimesManager+DI.swift"; path = "../../../AnyRuntimesManager+DI.swift"; sourceTree = "<group>"; };
+		98F3F7CA2C18E75200190545 /* SimulatorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManager.swift; sourceTree = "<group>"; };
+		98F3F7CB2C18E75200190545 /* RuntimesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RuntimesManager.swift; path = ../../../RuntimesManager.swift; sourceTree = "<group>"; };
+		98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnyExecutorMock.swift; sourceTree = "<group>"; };
+		98F3F7D52C18E76600190545 /* SimulatorManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManagerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +71,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				98F3F7D92C18E80F00190545 /* ComposableArchitecture in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -95,8 +115,12 @@
 		98F3F7952C18E5EF00190545 /* DeveloperCleaner */ = {
 			isa = PBXGroup;
 			children = (
+				98F3F7C92C18E75200190545 /* DI */,
+				98F3F7CC2C18E75200190545 /* Managers */,
+				98F3F7C42C18E74800190545 /* Wrappers */,
 				98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */,
 				98F3F7982C18E5EF00190545 /* ContentView.swift */,
+				98F3F7C12C18E72700190545 /* ContentViewModel.swift */,
 				98F3F79A2C18E5F000190545 /* Assets.xcassets */,
 				98F3F79F2C18E5F000190545 /* DeveloperCleaner.entitlements */,
 				98F3F79C2C18E5F000190545 /* Preview Content */,
@@ -115,6 +139,8 @@
 		98F3F7A72C18E5F000190545 /* DeveloperCleanerTests */ = {
 			isa = PBXGroup;
 			children = (
+				98F3F7D32C18E75E00190545 /* Mocks */,
+				98F3F7D52C18E76600190545 /* SimulatorManagerTests.swift */,
 				98F3F7A82C18E5F000190545 /* DeveloperCleanerTests.swift */,
 			);
 			path = DeveloperCleanerTests;
@@ -127,6 +153,41 @@
 				98F3F7B42C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift */,
 			);
 			path = DeveloperCleanerUITests;
+			sourceTree = "<group>";
+		};
+		98F3F7C42C18E74800190545 /* Wrappers */ = {
+			isa = PBXGroup;
+			children = (
+				98F3F7C32C18E74800190545 /* ProcessWrapper.swift */,
+			);
+			path = Wrappers;
+			sourceTree = "<group>";
+		};
+		98F3F7C92C18E75200190545 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */,
+				98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */,
+				98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
+		98F3F7CC2C18E75200190545 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				98F3F7CA2C18E75200190545 /* SimulatorManager.swift */,
+				98F3F7CB2C18E75200190545 /* RuntimesManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		98F3F7D32C18E75E00190545 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */,
+			);
+			path = Mocks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -145,6 +206,9 @@
 			dependencies = (
 			);
 			name = DeveloperCleaner;
+			packageProductDependencies = (
+				98F3F7D82C18E80F00190545 /* ComposableArchitecture */,
+			);
 			productName = DeveloperCleaner;
 			productReference = 98F3F7932C18E5EF00190545 /* DeveloperCleaner.app */;
 			productType = "com.apple.product-type.application";
@@ -217,6 +281,9 @@
 				Base,
 			);
 			mainGroup = 98F3F78A2C18E5EF00190545;
+			packageReferences = (
+				98F3F7D72C18E80F00190545 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+			);
 			productRefGroup = 98F3F7942C18E5EF00190545 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -261,6 +328,13 @@
 			files = (
 				98F3F7992C18E5EF00190545 /* ContentView.swift in Sources */,
 				98F3F7972C18E5EF00190545 /* DeveloperCleanerApp.swift in Sources */,
+				98F3F7CD2C18E75200190545 /* AnyExecutor+DI.swift in Sources */,
+				98F3F7CE2C18E75200190545 /* RuntimesManager.swift in Sources */,
+				98F3F7CF2C18E75200190545 /* AnySimulatorManager+DI.swift in Sources */,
+				98F3F7D02C18E75200190545 /* AnyRuntimesManager+DI.swift in Sources */,
+				98F3F7D12C18E75200190545 /* SimulatorManager.swift in Sources */,
+				98F3F7C22C18E72700190545 /* ContentViewModel.swift in Sources */,
+				98F3F7C52C18E74800190545 /* ProcessWrapper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -269,6 +343,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				98F3F7A92C18E5F000190545 /* DeveloperCleanerTests.swift in Sources */,
+				98F3F7D62C18E76600190545 /* SimulatorManagerTests.swift in Sources */,
+				98F3F7D42C18E75E00190545 /* AnyExecutorMock.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -577,6 +653,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		98F3F7D72C18E80F00190545 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		98F3F7D82C18E80F00190545 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 98F3F7D72C18E80F00190545 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 98F3F78B2C18E5EF00190545 /* Project object */;
 }
