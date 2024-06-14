@@ -1,0 +1,41 @@
+{
+  "configurations" : [
+    {
+      "id" : "9810E257-51A8-4867-B021-008FE38B68DC",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:DeveloperCleaner.xcodeproj",
+          "identifier" : "98F3F7922C18E5EF00190545",
+          "name" : "DeveloperCleaner"
+        }
+      ]
+    },
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:DeveloperCleaner.xcodeproj",
+      "identifier" : "98F3F7922C18E5EF00190545",
+      "name" : "DeveloperCleaner"
+    },
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true,
+    "uiTestingScreenshotsLifetime" : "keepNever"
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:DeveloperCleaner.xcodeproj",
+        "identifier" : "98F3F7A32C18E5F000190545",
+        "name" : "DeveloperCleanerTests"
+      }
+    }
+  ],
+  "version" : 1
+}

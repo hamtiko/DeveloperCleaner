@@ -7,7 +7,7 @@
 
 import Foundation
 
-@testable import SimpleCleaner
+@testable import DeveloperCleaner
 
 class AnyExecutorMock: AnyExecutor {
     var output: String?
@@ -19,18 +19,10 @@ class AnyExecutorMock: AnyExecutor {
         receivedUrl = url
         receivedArguments = arguments
 
-        if let output {
-            return output
+        if let error {
+            throw error
         }
-        throw error!
-    }
-}
 
-class AnyThrowableExecutorMock: AnyExecutor {
-    
-    var error: Error!
-
-    func run(_ url: URL, arguments: [String]) async throws -> String {
-        throw error
+        return output ?? ""
     }
 }

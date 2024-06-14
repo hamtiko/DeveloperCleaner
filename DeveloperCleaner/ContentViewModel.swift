@@ -65,6 +65,7 @@ final class ContentViewModel: ObservableObject {
                             id: $0.udid,
                             name: $0.name,
                             osVersion: String(os.split(separator: ".").last ?? ""),
+                            storage: $0.dataPathSize,
                             available: $0.isAvailable,
                             state: $0.state)
                     }

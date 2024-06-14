@@ -15,6 +15,7 @@ struct Simulator: Identifiable, Comparable {
     let id: String
     let name: String
     let osVersion: String
+    let storage: Int
     let available: Bool
     let state: String
 }
@@ -41,6 +42,9 @@ struct ContentView: View {
                     TableColumn("ID", value: \.id)
                     TableColumn("Name", value: \.name)
                     TableColumn("OS Version", value: \.osVersion)
+                    TableColumn("Storage") {
+                        Text(Int64($0.storage), format: .byteCount(style: .file, allowedUnits: [.kb, .mb, .gb]))
+                    }
                     TableColumn("Available") {
                         Text($0.available ? "Yes" : "No")
                     }

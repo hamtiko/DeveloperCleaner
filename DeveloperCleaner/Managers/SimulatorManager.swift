@@ -17,6 +17,7 @@ protocol AnySimulatorManager {
 
 enum SimulatorManagerError: Error {
     case emptyOutput
+    case invalidInput
 }
 
 final class SimulatorManager: AnySimulatorManager {
@@ -34,6 +35,9 @@ final class SimulatorManager: AnySimulatorManager {
     }
 
     func delete(by ids: [String]) async throws {
+        if ids.isEmpty || ids.allSatisfy({ $0.isEmpty }) {
+            throw SimulatorManagerError.invalidInput
+        }
         let arguments = ["simctl", "delete"] + ids
         try await exec(arguments: arguments)
     }

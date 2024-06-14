@@ -1,357 +1,126 @@
 //
 //  SimulatorManagerTests.swift
-//  SimulatorManagerTests
+//  DeveloperCleanerTests
 //
-//  Created by Tigran Hambardzumyan on 2022-10-25.
+//  Created by Tigran Hambardzumyan on 11.06.24.
 //
 
-import XCTest
+import Foundation
+import Testing
 import Dependencies
 
 @testable import DeveloperCleaner
 
-final class SimulatorManagerTests: XCTestCase {
+struct SimulatorManagerTests {
 
     private var sut: SimulatorManager!
+    private let mockExecutor = AnyExecutorMock()
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
-
-        sut = SimulatorManager()
-    }
-
-    override func tearDownWithError() throws {
-        sut = nil
-
-        try super.tearDownWithError()
-    }
-
-    // MARK: - List
-
-    func testListSuccess() async throws {
-        // Given
-        let mock = AnyExecutorMock()
-        mock.output = Self.validJson
-        try await DependencyValues.withValues {
-            $0.executor = mock
+    init() {
+        sut = withDependencies {
+            $0.executor = mockExecutor
         } operation: {
-            // When
-            let output = try await sut.list()
-
-            // Then
-            XCTAssertEqual(output.devices.count, 2)
-            XCTAssertEqual(mock.receivedArguments, ["simctl", "list", "-j"])
+            SimulatorManager()
         }
     }
 
-    func testListInvalid() async {
-        // Given
-        let mock = AnyExecutorMock()
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                _ = try await sut.list()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.unknown = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-            }
+    @Test func listSuccess() async throws {
+        mockExecutor.output = Self.validJson
+
+        let output = try await sut.list()
+
+        #expect(output.devices.count == 2)
+        #expect(mockExecutor.receivedArguments == ["simctl", "list", "devices", "-j"])
+    }
+
+    @Test func listFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
+        await #expect(throws: CustomExecutableError.customError) {
+            try await sut.list()
         }
     }
 
-    func testListError() async {
-        // Given
-        let mock = AnyExecutorMock()
-        mock.error = "Some message"
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                _ = try await sut.list()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "Some message")
-            }
+    @Test func listEmptyResult() async throws {
+        mockExecutor.output = ""
+        
+        await #expect(throws: SimulatorManagerError.emptyOutput) {
+            try await sut.list()
         }
     }
 
-    func testListThrows() async {
-        // Given
-        let mock = AnyThrowableExecutorMock()
-        mock.error = SimulatorManagerError.commandError(message: "custom thrown error")
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                _ = try await sut.list()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "custom thrown error")
-            }
-        }
-    }
-
-    // MARK: - Delete
-
-    // MARK: By id
-
-    func testSingleDeleteSuccess() async throws {
-        // Given
-        let mock = AnyExecutorMock()
+    @Test func singleDeleteSuccess() async throws {
+        mockExecutor.output = ""
         let simIdToDelete = UUID().uuidString
 
-        try await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            try await sut.delete(by: [simIdToDelete])
+        try await sut.delete(by: [simIdToDelete])
 
-            // Then
-            XCTAssertEqual(mock.receivedArguments, ["simctl", "delete", simIdToDelete])
-        }
+        #expect(mockExecutor.receivedArguments == ["simctl", "delete", simIdToDelete])
     }
 
-    func testMultipleDeleteSuccess() async throws {
-        // Given
-        let mock = AnyExecutorMock()
+    @Test func multipleDeleteSuccess() async throws {
+        mockExecutor.output = ""
         let simIdToDelete1 = UUID().uuidString
         let simIdToDelete2 = UUID().uuidString
 
-        try await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            try await sut.delete(by: [simIdToDelete1, simIdToDelete2])
+        try await sut.delete(by: [simIdToDelete1, simIdToDelete2])
 
-            // Then
-            XCTAssertEqual(mock.receivedArguments, ["simctl", "delete", simIdToDelete1, simIdToDelete2])
+        #expect(mockExecutor.receivedArguments == ["simctl", "delete", simIdToDelete1, simIdToDelete2])
+    }
+
+    @Test func deleteEmptyId() async throws {
+        mockExecutor.output = ""
+
+        await #expect(throws: SimulatorManagerError.invalidInput) {
+            try await sut.delete(by: [""])
         }
     }
 
-    func testDeleteError() async {
-        // Given
-        let mock = AnyExecutorMock()
-        mock.errorMessage = "Some message"
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.delete(by: [""])
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "Some message")
-            }
+    @Test func deleteEmptyArray() async throws {
+        mockExecutor.output = ""
+
+        await #expect(throws: SimulatorManagerError.invalidInput) {
+            try await sut.delete(by: [])
         }
     }
 
-    func testDeleteThrows() async {
-        // Given
-        let mock = AnyThrowableExecutorMock()
-        mock.error = SimulatorManagerError.commandError(message: "custom thrown error")
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.delete(by: [""])
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "custom thrown error")
-            }
-        }
-    }
+    @Test func deleteUnavailableSuccess() async throws {
+        mockExecutor.output = ""
 
-    // MARK: Unavailable
+        try await sut.deleteUnavailable()
 
-    func testUnavailableDeleteSuccess() async throws {
-        // Given
-        let mock = AnyExecutorMock()
+        #expect(mockExecutor.receivedArguments == ["simctl", "delete", "unavailable"])
+   }
 
-        try await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
+    @Test func deleteUnavailableFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
+
+        await #expect(throws: CustomExecutableError.customError) {
             try await sut.deleteUnavailable()
-
-            // Then
-            XCTAssertEqual(mock.receivedArguments, ["simctl", "delete", "unavailable"])
         }
     }
 
-    func testUnavailableDeleteError() async {
-        // Given
-        let mock = AnyExecutorMock()
-        mock.errorMessage = "Some message"
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.deleteUnavailable()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "Some message")
-            }
-        }
+    @Test func deleteAllSuccess() async throws {
+        mockExecutor.output = ""
+
+        try await sut.deleteAll()
+
+        #expect(mockExecutor.receivedArguments == ["simctl", "delete", "all"])
     }
 
-    func testUnavailableDeleteThrows() async {
-        // Given
-        let mock = AnyThrowableExecutorMock()
-        mock.error = SimulatorManagerError.commandError(message: "custom thrown error")
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.deleteUnavailable()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "custom thrown error")
-            }
-        }
-    }
+    @Test func deleteAllFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
 
-    // MARK: All
-
-    func testAllDeleteSuccess() async throws {
-        // Given
-        let mock = AnyExecutorMock()
-
-        try await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
+        await #expect(throws: CustomExecutableError.customError) {
             try await sut.deleteAll()
-
-            // Then
-            XCTAssertEqual(mock.receivedArguments, ["simctl", "delete", "all"])
         }
     }
 
-    func testAllDeleteError() async {
-        // Given
-        let mock = AnyExecutorMock()
-        mock.errorMessage = "Some message"
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.deleteAll()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "Some message")
-            }
-        }
-    }
-
-    func testAllDeleteThrows() async {
-        // Given
-        let mock = AnyThrowableExecutorMock()
-        mock.error = SimulatorManagerError.commandError(message: "custom thrown error")
-        await DependencyValues.withValues {
-            $0.executor = mock
-        } operation: {
-            // Then
-            do {
-                try await sut.deleteAll()
-                XCTFail("Should throw an error")
-            } catch {
-                guard case SimulatorManagerError.commandError(let message) = error else {
-                    return XCTFail("Wrong error thrown")
-                }
-                XCTAssertEqual(message, "custom thrown error")
-            }
-        }
+    enum CustomExecutableError: Error {
+        case customError
     }
 
     private static let validJson: String = """
     {
-        "devicetypes" : [
-            {
-              "productFamily" : "iPhone",
-              "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 4s.simdevicetype",
-              "maxRuntimeVersion" : 655359,
-              "maxRuntimeVersionString" : "9.255.255",
-              "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-4s",
-              "modelIdentifier" : "iPhone4,1",
-              "minRuntimeVersionString" : "5.0.0",
-              "minRuntimeVersion" : 327680,
-              "name" : "iPhone 4s"
-            },
-            {
-              "productFamily" : "iPhone",
-              "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 5.simdevicetype",
-              "maxRuntimeVersion" : 720895,
-              "maxRuntimeVersionString" : "10.255.255",
-              "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-5",
-              "modelIdentifier" : "iPhone5,1",
-              "minRuntimeVersionString" : "6.0.0",
-              "minRuntimeVersion" : 393216,
-              "name" : "iPhone 5"
-            }
-        ],
-        "runtimes" : [
-            {
-              "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS.simruntime",
-              "buildversion" : "20A360",
-              "platform" : "iOS",
-              "runtimeRoot" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS.simruntime/Contents/Resources/RuntimeRoot",
-              "identifier" : "com.apple.CoreSimulator.SimRuntime.iOS-16-0",
-              "version" : "16.0",
-              "isInternal" : false,
-              "isAvailable" : true,
-              "name" : "iOS 16.0",
-              "supportedDeviceTypes" : [
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 8.simdevicetype",
-                  "name" : "iPhone 8",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-8",
-                  "productFamily" : "iPhone"
-                },
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 8 Plus.simdevicetype",
-                  "name" : "iPhone 8 Plus",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-8-Plus",
-                  "productFamily" : "iPhone"
-                },
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone X.simdevicetype",
-                  "name" : "iPhone X",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-X",
-                  "productFamily" : "iPhone"
-                }
-              ]
-            }
-        ],
         "devices" : {
             "com.apple.CoreSimulator.SimRuntime.watchOS-8-5" : [
               {
