@@ -13,7 +13,6 @@
 		98F3F79E2C18E5F000190545 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98F3F79D2C18E5F000190545 /* Preview Assets.xcassets */; };
 		98F3F7B32C18E5F000190545 /* DeveloperCleanerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7B22C18E5F000190545 /* DeveloperCleanerUITests.swift */; };
 		98F3F7B52C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7B42C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift */; };
-		98F3F7C22C18E72700190545 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C12C18E72700190545 /* ContentViewModel.swift */; };
 		98F3F7C52C18E74800190545 /* ProcessWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C32C18E74800190545 /* ProcessWrapper.swift */; };
 		98F3F7CD2C18E75200190545 /* AnyExecutor+DI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */; };
 		98F3F7CE2C18E75200190545 /* RuntimesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7CB2C18E75200190545 /* RuntimesManager.swift */; };
@@ -24,6 +23,12 @@
 		98F3F7D92C18E80F00190545 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 98F3F7D82C18E80F00190545 /* ComposableArchitecture */; };
 		98F3F7DB2C19791F00190545 /* SimulatorManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */; };
 		98F3F7DD2C1C0ADC00190545 /* RuntimesManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */; };
+		98F7768D2C2421B8007EC221 /* SimulatorsFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F7768C2C2421B8007EC221 /* SimulatorsFeature.swift */; };
+		98F7768F2C242D42007EC221 /* SimulatorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F7768E2C242D42007EC221 /* SimulatorsView.swift */; };
+		98F776932C244C90007EC221 /* RuntimesFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F776922C244C90007EC221 /* RuntimesFeature.swift */; };
+		98F776952C244E5C007EC221 /* RuntimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F776942C244E5C007EC221 /* RuntimesView.swift */; };
+		98F776972C244F44007EC221 /* RuntimeEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F776962C244F44007EC221 /* RuntimeEntity.swift */; };
+		98F776992C244F53007EC221 /* Simulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F776982C244F53007EC221 /* Simulator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,7 +59,6 @@
 		98F3F7AE2C18E5F000190545 /* DeveloperCleanerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeveloperCleanerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98F3F7B22C18E5F000190545 /* DeveloperCleanerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerUITests.swift; sourceTree = "<group>"; };
 		98F3F7B42C18E5F000190545 /* DeveloperCleanerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerUITestsLaunchTests.swift; sourceTree = "<group>"; };
-		98F3F7C12C18E72700190545 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
 		98F3F7C32C18E74800190545 /* ProcessWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessWrapper.swift; sourceTree = "<group>"; };
 		98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnyExecutor+DI.swift"; sourceTree = "<group>"; };
 		98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnySimulatorManager+DI.swift"; sourceTree = "<group>"; };
@@ -65,6 +69,12 @@
 		98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManagerTests.swift; sourceTree = "<group>"; };
 		98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesManagerTests.swift; sourceTree = "<group>"; };
 		98F3F7DE2C1C0D6600190545 /* UnitTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = UnitTestPlan.xctestplan; path = DeveloperCleanerTests/UnitTestPlan.xctestplan; sourceTree = "<group>"; };
+		98F7768C2C2421B8007EC221 /* SimulatorsFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorsFeature.swift; sourceTree = "<group>"; };
+		98F7768E2C242D42007EC221 /* SimulatorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorsView.swift; sourceTree = "<group>"; };
+		98F776922C244C90007EC221 /* RuntimesFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesFeature.swift; sourceTree = "<group>"; };
+		98F776942C244E5C007EC221 /* RuntimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesView.swift; sourceTree = "<group>"; };
+		98F776962C244F44007EC221 /* RuntimeEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeEntity.swift; sourceTree = "<group>"; };
+		98F776982C244F53007EC221 /* Simulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Simulator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,9 +130,9 @@
 				98F3F7C92C18E75200190545 /* DI */,
 				98F3F7CC2C18E75200190545 /* Managers */,
 				98F3F7C42C18E74800190545 /* Wrappers */,
+				98F7768B2C24218E007EC221 /* Features */,
 				98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */,
 				98F3F7982C18E5EF00190545 /* ContentView.swift */,
-				98F3F7C12C18E72700190545 /* ContentViewModel.swift */,
 				98F3F79A2C18E5F000190545 /* Assets.xcassets */,
 				98F3F79F2C18E5F000190545 /* DeveloperCleaner.entitlements */,
 				98F3F79C2C18E5F000190545 /* Preview Content */,
@@ -190,6 +200,35 @@
 				98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */,
 			);
 			path = Mocks;
+			sourceTree = "<group>";
+		};
+		98F7768B2C24218E007EC221 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				98F776912C244C85007EC221 /* Runtimes */,
+				98F776902C244C7D007EC221 /* Simulators */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		98F776902C244C7D007EC221 /* Simulators */ = {
+			isa = PBXGroup;
+			children = (
+				98F7768C2C2421B8007EC221 /* SimulatorsFeature.swift */,
+				98F7768E2C242D42007EC221 /* SimulatorsView.swift */,
+				98F776982C244F53007EC221 /* Simulator.swift */,
+			);
+			path = Simulators;
+			sourceTree = "<group>";
+		};
+		98F776912C244C85007EC221 /* Runtimes */ = {
+			isa = PBXGroup;
+			children = (
+				98F776922C244C90007EC221 /* RuntimesFeature.swift */,
+				98F776942C244E5C007EC221 /* RuntimesView.swift */,
+				98F776962C244F44007EC221 /* RuntimeEntity.swift */,
+			);
+			path = Runtimes;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -329,13 +368,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				98F3F7992C18E5EF00190545 /* ContentView.swift in Sources */,
+				98F776972C244F44007EC221 /* RuntimeEntity.swift in Sources */,
+				98F776952C244E5C007EC221 /* RuntimesView.swift in Sources */,
 				98F3F7972C18E5EF00190545 /* DeveloperCleanerApp.swift in Sources */,
 				98F3F7CD2C18E75200190545 /* AnyExecutor+DI.swift in Sources */,
+				98F776932C244C90007EC221 /* RuntimesFeature.swift in Sources */,
 				98F3F7CE2C18E75200190545 /* RuntimesManager.swift in Sources */,
+				98F7768F2C242D42007EC221 /* SimulatorsView.swift in Sources */,
 				98F3F7CF2C18E75200190545 /* AnySimulatorManager+DI.swift in Sources */,
 				98F3F7D02C18E75200190545 /* AnyRuntimesManager+DI.swift in Sources */,
 				98F3F7D12C18E75200190545 /* SimulatorManager.swift in Sources */,
-				98F3F7C22C18E72700190545 /* ContentViewModel.swift in Sources */,
+				98F776992C244F53007EC221 /* Simulator.swift in Sources */,
+				98F7768D2C2421B8007EC221 /* SimulatorsFeature.swift in Sources */,
 				98F3F7C52C18E74800190545 /* ProcessWrapper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -513,6 +557,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleaner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -541,6 +586,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleaner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -557,7 +603,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleanerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -575,7 +621,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleanerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -592,6 +638,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleanerUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -608,6 +655,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hamtigran.DeveloperCleanerUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";

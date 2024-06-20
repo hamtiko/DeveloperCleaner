@@ -67,6 +67,15 @@ struct SimulatorManagerTests {
         #expect(mockExecutor.receivedArguments == ["simctl", "delete", simIdToDelete1, simIdToDelete2])
     }
 
+    @Test func deleteFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
+        let simIdToDelete = UUID().uuidString
+
+        await #expect(throws: CustomExecutableError.customError) {
+            try await sut.delete(by: [simIdToDelete])
+        }
+    }
+
     @Test func deleteEmptyId() async throws {
         mockExecutor.output = ""
 
@@ -112,6 +121,66 @@ struct SimulatorManagerTests {
 
         await #expect(throws: CustomExecutableError.customError) {
             try await sut.deleteAll()
+        }
+    }
+
+    @Test func singleEraseSuccess() async throws {
+        mockExecutor.output = ""
+        let simIdToErase = UUID().uuidString
+
+        try await sut.erase(by: [simIdToErase])
+
+        #expect(mockExecutor.receivedArguments == ["simctl", "erase", simIdToErase])
+    }
+
+    @Test func multipleEraseSuccess() async throws {
+        mockExecutor.output = ""
+        let simIdToErase1 = UUID().uuidString
+        let simIdToErase2 = UUID().uuidString
+
+        try await sut.erase(by: [simIdToErase1, simIdToErase2])
+
+        #expect(mockExecutor.receivedArguments == ["simctl", "erase", simIdToErase1, simIdToErase2])
+    }
+
+    @Test func eraseFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
+        let simIdToErase = UUID().uuidString
+
+        await #expect(throws: CustomExecutableError.customError) {
+            try await sut.erase(by: [simIdToErase])
+        }
+    }
+
+    @Test func eraseEmptyId() async throws {
+        mockExecutor.output = ""
+
+        await #expect(throws: SimulatorManagerError.invalidInput) {
+            try await sut.erase(by: [""])
+        }
+    }
+
+    @Test func eraseEmptyArray() async throws {
+        mockExecutor.output = ""
+
+        await #expect(throws: SimulatorManagerError.invalidInput) {
+            try await sut.erase(by: [])
+        }
+    }
+
+    @Test func eraseAllSuccess() async throws {
+        mockExecutor.output = ""
+
+        try await sut.eraseAll()
+
+        #expect(mockExecutor.receivedArguments == ["simctl", "erase", "all"])
+    }
+
+    @Test func eraseAllFailure() async throws {
+        mockExecutor.error = CustomExecutableError.customError
+
+        await #expect(throws: CustomExecutableError.customError) {
+            try await sut.eraseAll()
         }
     }
 

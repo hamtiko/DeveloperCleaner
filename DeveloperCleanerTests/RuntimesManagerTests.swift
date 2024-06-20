@@ -29,8 +29,8 @@ struct RuntimesManagerTests {
 
         let output = try await sut.list()
 
-        #expect(output.runtimes.count == 1)
-        #expect(mockExecutor.receivedArguments == ["simctl", "list", "runtimes", "-j"])
+        #expect(output.count == 2)
+        #expect(mockExecutor.receivedArguments == ["simctl", "runtime", "list", "-j"])
     }
 
     @Test func listFailure() async throws {
@@ -105,39 +105,37 @@ struct RuntimesManagerTests {
 
     private static let validJson = """
     {
-        "runtimes" : [
-            {
-              "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS.simruntime",
-              "buildversion" : "20A360",
-              "platform" : "iOS",
-              "runtimeRoot" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS.simruntime/Contents/Resources/RuntimeRoot",
-              "identifier" : "com.apple.CoreSimulator.SimRuntime.iOS-16-0",
-              "version" : "16.0",
-              "isInternal" : false,
-              "isAvailable" : true,
-              "name" : "iOS 16.0",
-              "supportedDeviceTypes" : [
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 8.simdevicetype",
-                  "name" : "iPhone 8",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-8",
-                  "productFamily" : "iPhone"
-                },
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 8 Plus.simdevicetype",
-                  "name" : "iPhone 8 Plus",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-8-Plus",
-                  "productFamily" : "iPhone"
-                },
-                {
-                  "bundlePath" : "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone X.simdevicetype",
-                  "name" : "iPhone X",
-                  "identifier" : "com.apple.CoreSimulator.SimDeviceType.iPhone-X",
-                  "productFamily" : "iPhone"
-                }
-              ]
-            }
-        ]
+        "20D470C5-A8B4-4136-8C06-989D970AF2E4" : {
+            "build" : "19A339",
+            "deletable" : true,
+            "identifier" : "20D470C5-A8B4-4136-8C06-989D970AF2E4",
+            "kind" : "Legacy Download",
+            "lastUsedAt" : "2024-01-31T10:27:58Z",
+            "path" : "/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 15.0.simruntime",
+            "platformIdentifier" : "com.apple.platform.iphonesimulator",
+            "runtimeBundlePath" : "/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 15.0.simruntime",
+            "runtimeIdentifier" : "com.apple.CoreSimulator.SimRuntime.iOS-15-0",
+            "signatureState" : "Unknown",
+            "sizeBytes" : 12037230592,
+            "state" : "Ready",
+            "version" : "15.0"
+        },
+        "049FD521-E55A-4CA4-9DBE-7211E8B7B89E" : {
+            "build" : "21C62",
+            "deletable" : true,
+            "identifier" : "049FD521-E55A-4CA4-9DBE-7211E8B7B89E",
+            "kind" : "Disk Image",
+            "lastUsedAt" : "2024-04-04T08:18:37Z",
+            "mountPath" : "/Library/Developer/CoreSimulator/Volumes/iOS_21C62",
+            "path" : "/Library/Developer/CoreSimulator/Images/049FD521-E55A-4CA4-9DBE-7211E8B7B89E.dmg",
+            "platformIdentifier" : "com.apple.platform.iphonesimulator",
+            "runtimeBundlePath" : "/Library/Developer/CoreSimulator/Volumes/iOS_21C62/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 17.2.simruntime",
+            "runtimeIdentifier" : "com.apple.CoreSimulator.SimRuntime.iOS-17-2",
+            "signatureState" : "Verified",
+            "sizeBytes" : 7351124481,
+            "state" : "Ready",
+            "version" : "17.2"
+        }
     }
     """
 }
