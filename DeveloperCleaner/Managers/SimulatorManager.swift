@@ -8,7 +8,7 @@
 import Foundation
 import Dependencies
 
-protocol AnySimulatorManager {
+protocol AnySimulatorManager: Sendable {
     func list() async throws -> SimulatorList
     func delete(by ids: [String]) async throws
     func deleteUnavailable() async throws
@@ -22,7 +22,7 @@ enum SimulatorManagerError: Error {
     case invalidInput
 }
 
-final class SimulatorManager: AnySimulatorManager {
+struct SimulatorManager: AnySimulatorManager {
     private static let url = URL(fileURLWithPath: "/usr/bin/xcrun")
     private static let decoder = JSONDecoder()
 

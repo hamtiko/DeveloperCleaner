@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol AnyExecutor {
+protocol AnyExecutor: Sendable {
     func run(_ url: URL, arguments: [String]) async throws -> String
 }
 

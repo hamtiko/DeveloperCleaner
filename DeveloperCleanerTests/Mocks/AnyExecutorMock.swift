@@ -9,7 +9,7 @@ import Foundation
 
 @testable import DeveloperCleaner
 
-class AnyExecutorMock: AnyExecutor {
+final class AnyExecutorMock: AnyExecutor, @unchecked Sendable {
     var output: String?
     var error: Error?
     var receivedUrl: URL?

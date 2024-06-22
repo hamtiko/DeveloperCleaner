@@ -16,5 +16,5 @@ extension DependencyValues {
 }
 
 private enum AnySimulatorManagerKey: DependencyKey {
-    static var liveValue: any AnySimulatorManager = SimulatorManager()
+    static let liveValue: any AnySimulatorManager = SimulatorManager()
 }

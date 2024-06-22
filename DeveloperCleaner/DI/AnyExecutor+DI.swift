@@ -16,5 +16,5 @@ extension DependencyValues {
 }
 
 private enum AnyExecutorKey: DependencyKey {
-    static var liveValue: any AnyExecutor = ProcessWrapper()
+    static let liveValue: any AnyExecutor = ProcessWrapper()
 }
