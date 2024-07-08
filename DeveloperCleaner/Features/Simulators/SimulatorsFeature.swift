@@ -52,17 +52,19 @@ struct SimulatorsFeature {
                     let simulatorList = try await simManager.list()
                     let simulators = simulatorList.devices.flatMap { os, devices in
                         devices.map {
-                            Simulator(id: $0.udid,
-                                      name: $0.name,
-                                      osVersion: String(os.split(separator: ".").last ?? ""),
-                                      storage: $0.dataPathSize,
-                                      available: $0.isAvailable,
-                                      state: $0.state)
+                            Simulator(
+                                id: $0.udid,
+                                name: $0.name,
+                                osVersion: String(os.split(separator: ".").last ?? ""),
+                                storage: $0.dataPathSize,
+                                available: $0.isAvailable,
+                                state: $0.state
+                            )
                         }
                     }
                     await send(.simulatorsLoaded(simulators))
                 }
-            case let .simulatorsLoaded(simulators):
+            case .simulatorsLoaded(let simulators):
                 state.simulators = simulators.sorted(using: state.sortOrder[0])
                 return .none
             case .confirmationDialog(.presented(.delete)):
@@ -86,52 +88,27 @@ struct SimulatorsFeature {
                     await send(.task)
                 }
             case .deleteTapped:
-                state.confirmationDialog = ConfirmationDialogState {
-                    TextState("Are you sure?")
-                } actions: {
-                    ButtonState(role: .cancel) {
-                        TextState("Cancel")
-                    }
-                    ButtonState(role: .destructive, action: .delete) {
-                        TextState("Yes")
-                    }
-                }
+                state.confirmationDialog = confirmationDialogState(with: "Are you sure?", and: .delete)
                 return .none
             case .deleteUnavailableTapped:
-                state.confirmationDialog = ConfirmationDialogState {
-                    TextState("Are you sure to delete all unavailable simulators?")
-                } actions: {
-                    ButtonState(role: .cancel) {
-                        TextState("Cancel")
-                    }
-                    ButtonState(role: .destructive, action: .deleteUnavailable) {
-                        TextState("Yes")
-                    }
-                }
+                state.confirmationDialog =
+                    confirmationDialogState(
+                        with: "Are you sure to delete all unavailable simulators?",
+                        and: .deleteUnavailable
+                    )
                 return .none
             case .eraseTapped:
-                state.confirmationDialog = ConfirmationDialogState {
-                    TextState("Are you sure to erase selected simulators?")
-                } actions: {
-                    ButtonState(role: .cancel) {
-                        TextState("Cancel")
-                    }
-                    ButtonState(role: .destructive, action: .erase) {
-                        TextState("Yes")
-                    }
-                }
+                state.confirmationDialog =
+                    confirmationDialogState(
+                        with: "Are you sure to erase selected simulators?",
+                        and: .erase
+                    )
                 return .none
             case .eraseAllTapped:
-                state.confirmationDialog = ConfirmationDialogState {
-                    TextState("Are you sure to erase all simulators?")
-                } actions: {
-                    ButtonState(role: .cancel) {
-                        TextState("Cancel")
-                    }
-                    ButtonState(role: .destructive, action: .eraseAll) {
-                        TextState("Yes")
-                    }
-                }
+                state.confirmationDialog = confirmationDialogState(
+                    with: "Are you sure to erase all simulators?",
+                    and: .eraseAll
+                )
                 return .none
             case .binding(\.sortOrder):
                 state.simulators = state.simulators.sorted(using: state.sortOrder[0])
@@ -143,5 +120,21 @@ struct SimulatorsFeature {
             }
         }
         .ifLet(\.$confirmationDialog, action: \.confirmationDialog)
+    }
+
+    private func confirmationDialogState(
+        with message: String,
+        and action: Action.ConfirmationDialog
+    ) -> ConfirmationDialogState<Action.ConfirmationDialog> {
+        ConfirmationDialogState {
+            TextState(message)
+        } actions: {
+            ButtonState(role: .cancel) {
+                TextState("Cancel")
+            }
+            ButtonState(role: .destructive, action: action) {
+                TextState("Yes")
+            }
+        }
     }
 }

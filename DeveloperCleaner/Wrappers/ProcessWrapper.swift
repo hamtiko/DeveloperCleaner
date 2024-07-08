@@ -22,15 +22,17 @@ final class ProcessWrapper: AnyExecutor {
     @MainActor
     func run(_ url: URL, arguments: [String]) async throws -> String {
         try await withCheckedThrowingContinuation { continuation in
-            self.run(url, arguments: arguments, completionHandler: { status, output in
-                switch status {
-                case .success(_):
-                    let output = String(data: output, encoding: .utf8) ?? ""
-                    continuation.resume(returning: output)
-                case let .failure(error):
-                    continuation.resume(throwing: error)
-                }
-            })
+            self.run(
+                url, arguments: arguments,
+                completionHandler: { status, output in
+                    switch status {
+                    case .success(_):
+                        let output = String(data: output, encoding: .utf8) ?? ""
+                        continuation.resume(returning: output)
+                    case .failure(let error):
+                        continuation.resume(throwing: error)
+                    }
+                })
         }
     }
 
@@ -81,7 +83,9 @@ final class ProcessWrapper: AnyExecutor {
         }
 
         do {
-            func posixErr(_ error: Int32) -> Error { NSError(domain: NSPOSIXErrorDomain, code: Int(error), userInfo: nil) }
+            func posixErr(_ error: Int32) -> Error {
+                NSError(domain: NSPOSIXErrorDomain, code: Int(error), userInfo: nil)
+            }
 
             // Actually run the process.
 
@@ -105,7 +109,11 @@ final class ProcessWrapper: AnyExecutor {
             // leave the group.
 
             group.enter()
-            let readIO = DispatchIO(type: .stream, fileDescriptor: outputPipe.fileHandleForReading.fileDescriptor, queue: .main) { _ in
+            let readIO = DispatchIO(
+                type: .stream,
+                fileDescriptor: outputPipe.fileHandleForReading.fileDescriptor,
+                queue: .main
+            ) { _ in
                 try! outputPipe.fileHandleForReading.close()
             }
             readIO.read(offset: 0, length: .max, queue: .main) { isDone, chunkQ, error in
@@ -138,4 +146,3 @@ final class ProcessWrapper: AnyExecutor {
 
     typealias CompletionHandler = (_ result: Result<Int32, Error>, _ output: Data) -> Void
 }
-

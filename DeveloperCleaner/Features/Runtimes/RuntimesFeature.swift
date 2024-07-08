@@ -47,19 +47,21 @@ struct RuntimesFeature {
                 return .run { send in
                     let runtimesList = try await runtimesManager.list()
                     let runtimes = runtimesList.map {
-                        RuntimeEntity(id: $0.identifier,
-                                      name: $0.platformIdentifier,
-                                      version: $0.version,
-                                      buildVersion: $0.build,
-                                      platform: $0.platformIdentifier,
-                                      storage: $0.sizeBytes,
-                                      kind: $0.kind,
-                                      lastUsed: $0.lastUsedAt,
-                                      signatureState: $0.signatureState)
+                        RuntimeEntity(
+                            id: $0.identifier,
+                            name: $0.platformIdentifier,
+                            version: $0.version,
+                            buildVersion: $0.build,
+                            platform: $0.platformIdentifier,
+                            storage: $0.sizeBytes,
+                            kind: $0.kind,
+                            lastUsed: $0.lastUsedAt,
+                            signatureState: $0.signatureState
+                        )
                     }
                     await send(.runtimesLoaded(runtimes))
                 }
-            case let .runtimesLoaded(runtimes):
+            case .runtimesLoaded(let runtimes):
                 state.runtimes = runtimes.sorted(using: state.sortOrder[0])
                 return .none
             case .confirmationDialog(.presented(.deleteTapped)):

@@ -42,7 +42,7 @@ struct SimulatorManagerTests {
 
     @Test func listEmptyResult() async throws {
         mockExecutor.output = ""
-        
+
         await #expect(throws: SimulatorManagerError.emptyOutput) {
             try await sut.list()
         }
@@ -98,7 +98,7 @@ struct SimulatorManagerTests {
         try await sut.deleteUnavailable()
 
         #expect(mockExecutor.receivedArguments == ["simctl", "delete", "unavailable"])
-   }
+    }
 
     @Test func deleteUnavailableFailure() async throws {
         mockExecutor.error = CustomExecutableError.customError
@@ -188,47 +188,8 @@ struct SimulatorManagerTests {
         case customError
     }
 
-    private static let validJson: String = """
-    {
-        "devices" : {
-            "com.apple.CoreSimulator.SimRuntime.watchOS-8-5" : [
-              {
-                "availabilityError" : "runtime profile not found",
-                "dataPath" : "/Users/tigran/Library/Developer/CoreSimulator/Devices/7867D07B-8F95-4982-97B6-2E20CC67BFA1/data",
-                "dataPathSize" : 0,
-                "logPath" : "/Users/tigran/Library/Logs/CoreSimulator/7867D07B-8F95-4982-97B6-2E20CC67BFA1",
-                "udid" : "7867D07B-8F95-4982-97B6-2E20CC67BFA1",
-                "isAvailable" : false,
-                "deviceTypeIdentifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-5-40mm",
-                "state" : "Shutdown",
-                "name" : "Apple Watch Series 5 - 40mm"
-              }
-            ],
-            "com.apple.CoreSimulator.SimRuntime.watchOS-8-0" : [
-              {
-                "availabilityError" : "runtime profile not found",
-                "dataPath" : "/Users/tigran/Library/Developer/CoreSimulator/Devices/82BB2854-BC24-478D-B8AD-1BC6D8D14591/data",
-                "dataPathSize" : 0,
-                "logPath" : "/Users/tigran/Library/Logs/CoreSimulator/82BB2854-BC24-478D-B8AD-1BC6D8D14591",
-                "udid" : "82BB2854-BC24-478D-B8AD-1BC6D8D14591",
-                "isAvailable" : false,
-                "deviceTypeIdentifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-5-40mm",
-                "state" : "Shutdown",
-                "name" : "Apple Watch Series 5 - 40mm"
-              },
-              {
-                "availabilityError" : "runtime profile not found",
-                "dataPath" : "/Users/tigran/Library/Developer/CoreSimulator/Devices/FD8A6F06-164D-4E80-80EB-7651DFAEBA2A/data",
-                "dataPathSize" : 0,
-                "logPath" : "/Users/tigran/Library/Logs/CoreSimulator/FD8A6F06-164D-4E80-80EB-7651DFAEBA2A",
-                "udid" : "FD8A6F06-164D-4E80-80EB-7651DFAEBA2A",
-                "isAvailable" : false,
-                "deviceTypeIdentifier" : "com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-5-44mm",
-                "state" : "Shutdown",
-                "name" : "Apple Watch Series 5 - 44mm"
-              }
-            ]
-        }
-    }
-    """
+    private static let validJson: String = try! String(
+        contentsOf: testsBundle.url(forResource: "simulators", withExtension: "json")!,
+        encoding: .utf8
+    )
 }

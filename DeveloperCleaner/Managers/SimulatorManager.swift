@@ -72,7 +72,7 @@ struct SimulatorManager: AnySimulatorManager {
         let arguments = ["simctl", "erase"] + ids
         try await exec(arguments: arguments)
     }
-    
+
     /// Erases storage of all simulators.
     /// - Throws: An error if the process fails to run.
     func eraseAll() async throws {

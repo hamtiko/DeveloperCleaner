@@ -11,14 +11,18 @@ import ComposableArchitecture
 struct ContentView: View {
     var body: some View {
         TabView {
-            SimulatorsView(store: Store(initialState: SimulatorsFeature.State()) {
-                SimulatorsFeature()
-            })
+            SimulatorsView(
+                store: Store(initialState: SimulatorsFeature.State()) {
+                    SimulatorsFeature()
+                }
+            )
             .tabItem { Text("Simulators") }
 
-            RuntimesView(store: Store(initialState: RuntimesFeature.State()) {
-                RuntimesFeature()
-            })
+            RuntimesView(
+                store: Store(initialState: RuntimesFeature.State()) {
+                    RuntimesFeature()
+                }
+            )
             .tabItem { Text("Runtimes") }
         }
         .padding()

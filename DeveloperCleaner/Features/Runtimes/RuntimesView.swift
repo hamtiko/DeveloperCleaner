@@ -55,7 +55,9 @@ struct RuntimesView: View {
 }
 
 #Preview {
-    SimulatorsView(store: Store(initialState: SimulatorsFeature.State()) {
-        SimulatorsFeature()
-    })
+    SimulatorsView(
+        store: Store(initialState: SimulatorsFeature.State()) {
+            SimulatorsFeature()
+        }
+    )
 }

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		980454552C3CA08900DAF065 /* simulators.json in Resources */ = {isa = PBXBuildFile; fileRef = 980454542C3CA08900DAF065 /* simulators.json */; };
+		980454572C3CA3D200DAF065 /* TestsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980454562C3CA3D200DAF065 /* TestsBundle.swift */; };
+		980454592C3CA42000DAF065 /* runtimes.json in Resources */ = {isa = PBXBuildFile; fileRef = 980454582C3CA42000DAF065 /* runtimes.json */; };
 		98F3F7972C18E5EF00190545 /* DeveloperCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */; };
 		98F3F7992C18E5EF00190545 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7982C18E5EF00190545 /* ContentView.swift */; };
 		98F3F79B2C18E5F000190545 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98F3F79A2C18E5F000190545 /* Assets.xcassets */; };
@@ -49,6 +52,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		980454542C3CA08900DAF065 /* simulators.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = simulators.json; sourceTree = "<group>"; };
+		980454562C3CA3D200DAF065 /* TestsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestsBundle.swift; sourceTree = "<group>"; };
+		980454582C3CA42000DAF065 /* runtimes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = runtimes.json; sourceTree = "<group>"; };
 		98F3F7932C18E5EF00190545 /* DeveloperCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeveloperCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerApp.swift; sourceTree = "<group>"; };
 		98F3F7982C18E5EF00190545 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -152,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				98F3F7D32C18E75E00190545 /* Mocks */,
+				980454562C3CA3D200DAF065 /* TestsBundle.swift */,
 				98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */,
 				98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */,
 			);
@@ -197,6 +204,8 @@
 		98F3F7D32C18E75E00190545 /* Mocks */ = {
 			isa = PBXGroup;
 			children = (
+				980454542C3CA08900DAF065 /* simulators.json */,
+				980454582C3CA42000DAF065 /* runtimes.json */,
 				98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */,
 			);
 			path = Mocks;
@@ -238,6 +247,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 98F3F7B82C18E5F000190545 /* Build configuration list for PBXNativeTarget "DeveloperCleaner" */;
 			buildPhases = (
+				980454512C3C92F800DAF065 /* Swift Format */,
 				98F3F78F2C18E5EF00190545 /* Sources */,
 				98F3F7902C18E5EF00190545 /* Frameworks */,
 				98F3F7912C18E5EF00190545 /* Resources */,
@@ -258,6 +268,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 98F3F7BB2C18E5F000190545 /* Build configuration list for PBXNativeTarget "DeveloperCleanerTests" */;
 			buildPhases = (
+				980454522C3C9D9900DAF065 /* Swift Format */,
 				98F3F7A02C18E5F000190545 /* Sources */,
 				98F3F7A12C18E5F000190545 /* Frameworks */,
 				98F3F7A22C18E5F000190545 /* Resources */,
@@ -276,6 +287,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 98F3F7BE2C18E5F000190545 /* Build configuration list for PBXNativeTarget "DeveloperCleanerUITests" */;
 			buildPhases = (
+				980454532C3C9DBA00DAF065 /* Swift Format */,
 				98F3F7AA2C18E5F000190545 /* Sources */,
 				98F3F7AB2C18E5F000190545 /* Frameworks */,
 				98F3F7AC2C18E5F000190545 /* Resources */,
@@ -350,6 +362,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				980454592C3CA42000DAF065 /* runtimes.json in Resources */,
+				980454552C3CA08900DAF065 /* simulators.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,6 +375,66 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		980454512C3C92F800DAF065 /* Swift Format */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Swift Format";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if xcrun --find swift-format >/dev/null; then\n    xcrun swift-format lint -r $SRCROOT/DeveloperCleaner\nelse\n    echo \"warning: swift-format not installed\"\nfi\n";
+		};
+		980454522C3C9D9900DAF065 /* Swift Format */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Swift Format";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if xcrun --find swift-format >/dev/null; then\n    xcrun swift-format lint -r $SRCROOT/DeveloperCleanerTests\nelse\n    echo \"warning: swift-format not installed\"\nfi\n";
+		};
+		980454532C3C9DBA00DAF065 /* Swift Format */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Swift Format";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if xcrun --find swift-format >/dev/null; then\n    xcrun swift-format lint -r $SRCROOT/DeveloperCleanerUITests\nelse\n    echo \"warning: swift-format not installed\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		98F3F78F2C18E5EF00190545 /* Sources */ = {
@@ -389,6 +463,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				98F3F7DB2C19791F00190545 /* SimulatorManagerTests.swift in Sources */,
+				980454572C3CA3D200DAF065 /* TestsBundle.swift in Sources */,
 				98F3F7D42C18E75E00190545 /* AnyExecutorMock.swift in Sources */,
 				98F3F7DD2C1C0ADC00190545 /* RuntimesManagerTests.swift in Sources */,
 			);
@@ -552,7 +627,7 @@
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -581,7 +656,7 @@
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -604,6 +679,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
@@ -622,6 +698,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
@@ -639,6 +716,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
@@ -656,6 +734,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
