@@ -24,13 +24,15 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func listSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func listSuccess(path: String?) async throws {
         mockExecutor.output = Self.validJson
 
-        let output = try await sut.list()
+        let output = try await sut.list(path: path)
+        let expectedArguments = argumentsPrefix(path: path) + ["list", "devices", "-j"]
 
         #expect(output.devices.count == 2)
-        #expect(mockExecutor.receivedArguments == ["simctl", "list", "devices", "-j"])
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func listFailure() async throws {
@@ -48,23 +50,28 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func singleDeleteSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func singleDeleteSuccess(path: String?) async throws {
         mockExecutor.output = ""
         let simIdToDelete = UUID().uuidString
 
-        try await sut.delete(by: [simIdToDelete])
+        try await sut.delete(by: [simIdToDelete], path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "delete", simIdToDelete])
+        let expectedArguments = argumentsPrefix(path: path) + ["delete", simIdToDelete]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
-
-    @Test func multipleDeleteSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func multipleDeleteSuccess(path: String?) async throws {
         mockExecutor.output = ""
         let simIdToDelete1 = UUID().uuidString
         let simIdToDelete2 = UUID().uuidString
 
-        try await sut.delete(by: [simIdToDelete1, simIdToDelete2])
+        try await sut.delete(by: [simIdToDelete1, simIdToDelete2], path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "delete", simIdToDelete1, simIdToDelete2])
+        let expectedArguments = argumentsPrefix(path: path) + ["delete", simIdToDelete1, simIdToDelete2]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func deleteFailure() async throws {
@@ -92,12 +99,15 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func deleteUnavailableSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func deleteUnavailableSuccess(path: String?) async throws {
         mockExecutor.output = ""
 
-        try await sut.deleteUnavailable()
+        try await sut.deleteUnavailable(path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "delete", "unavailable"])
+        let expectedArguments = argumentsPrefix(path: path) + ["delete", "unavailable"]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func deleteUnavailableFailure() async throws {
@@ -108,12 +118,15 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func deleteAllSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func deleteAllSuccess(path: String?) async throws {
         mockExecutor.output = ""
 
-        try await sut.deleteAll()
+        try await sut.deleteAll(path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "delete", "all"])
+        let expectedArguments = argumentsPrefix(path: path) + ["delete", "all"]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func deleteAllFailure() async throws {
@@ -124,23 +137,29 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func singleEraseSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func singleEraseSuccess(path: String?) async throws {
         mockExecutor.output = ""
         let simIdToErase = UUID().uuidString
 
-        try await sut.erase(by: [simIdToErase])
+        try await sut.erase(by: [simIdToErase], path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "erase", simIdToErase])
+        let expectedArguments = argumentsPrefix(path: path) + ["erase", simIdToErase]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
-    @Test func multipleEraseSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func multipleEraseSuccess(path: String?) async throws {
         mockExecutor.output = ""
         let simIdToErase1 = UUID().uuidString
         let simIdToErase2 = UUID().uuidString
 
-        try await sut.erase(by: [simIdToErase1, simIdToErase2])
+        try await sut.erase(by: [simIdToErase1, simIdToErase2], path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "erase", simIdToErase1, simIdToErase2])
+        let expectedArguments = argumentsPrefix(path: path) + ["erase", simIdToErase1, simIdToErase2]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func eraseFailure() async throws {
@@ -168,12 +187,15 @@ struct SimulatorManagerTests {
         }
     }
 
-    @Test func eraseAllSuccess() async throws {
+    @Test(arguments: [nil, "/some/path"])
+    func eraseAllSuccess(path: String?) async throws {
         mockExecutor.output = ""
 
-        try await sut.eraseAll()
+        try await sut.eraseAll(path: path)
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "erase", "all"])
+        let expectedArguments = argumentsPrefix(path: path) + ["erase", "all"]
+
+        #expect(mockExecutor.receivedArguments == expectedArguments)
     }
 
     @Test func eraseAllFailure() async throws {
@@ -192,4 +214,12 @@ struct SimulatorManagerTests {
         contentsOf: testsBundle.url(forResource: "simulators", withExtension: "json")!,
         encoding: .utf8
     )
+
+    private func argumentsPrefix(path: String?) -> [String] {
+        var arguments = ["simctl"]
+        if let path {
+            arguments += ["--set", path]
+        }
+        return arguments
+    }
 }

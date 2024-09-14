@@ -14,6 +14,15 @@ struct SimulatorsView: View {
 
     var body: some View {
         VStack {
+            HStack {
+                Picker("Path", selection: $store.simulatorsPath) {
+                    ForEach(SimulatorsPath.allCases) { path in
+                        Text(path.title).tag(path)
+                    }
+                }
+                .frame(maxWidth: 200)
+                Spacer()
+            }
             Table(of: Simulator.self, selection: $store.selectedSimulators, sortOrder: $store.sortOrder) {
                 TableColumn("ID", value: \.id)
                 TableColumn("Name", value: \.name)

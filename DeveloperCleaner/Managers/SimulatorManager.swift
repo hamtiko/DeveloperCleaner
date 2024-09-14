@@ -9,12 +9,38 @@ import Foundation
 import Dependencies
 
 protocol AnySimulatorManager: Sendable {
-    func list() async throws -> SimulatorList
-    func delete(by ids: [String]) async throws
-    func deleteUnavailable() async throws
-    func deleteAll() async throws
-    func erase(by ids: [String]) async throws
-    func eraseAll() async throws
+    func list(path: String?) async throws -> SimulatorList
+    func delete(by ids: [String], path: String?) async throws
+    func deleteUnavailable(path: String?) async throws
+    func deleteAll(path: String?) async throws
+    func erase(by ids: [String], path: String?) async throws
+    func eraseAll(path: String?) async throws
+}
+
+extension AnySimulatorManager {
+    func list() async throws -> SimulatorList {
+        try await list(path: nil)
+    }
+
+    func delete(by ids: [String]) async throws {
+        try await delete(by: ids, path: nil)
+    }
+
+    func deleteUnavailable() async throws {
+        try await deleteUnavailable(path: nil)
+    }
+
+    func deleteAll() async throws {
+        try await deleteAll(path: nil)
+    }
+
+    func erase(by ids: [String]) async throws {
+        try await erase(by: ids, path: nil)
+    }
+
+    func eraseAll() async throws {
+        try await eraseAll(path: nil)
+    }
 }
 
 enum SimulatorManagerError: Error {
@@ -23,16 +49,20 @@ enum SimulatorManagerError: Error {
 }
 
 struct SimulatorManager: AnySimulatorManager {
-    private static let url = URL(fileURLWithPath: "/usr/bin/xcrun")
+    private static let url = URL(fileURLWithPath: "/bin/zsh")
     private static let decoder = JSONDecoder()
 
     @Dependency(\.executor) var executor
 
     /// Lists all available simulators.
+    /// - Parameters:
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Returns: A list of available simulators.
     /// - Throws: An error if the process fails to run or the output is empty.
-    func list() async throws -> SimulatorList {
-        let output = try await exec(arguments: ["simctl", "list", "devices", "-j"])
+    func list(path: String?) async throws -> SimulatorList {
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["list", "devices", "-j"]
+        let output = try await exec(arguments: arguments)
         guard !output.isEmpty, let data = output.data(using: .utf8) else {
             throw SimulatorManagerError.emptyOutput
         }
@@ -40,48 +70,74 @@ struct SimulatorManager: AnySimulatorManager {
     }
 
     /// Deletes simulators by their IDs.
-    /// - Parameter ids: The IDs of the simulators to delete.
+    /// - Parameters:
+    ///   - ids: The IDs of the simulators to delete.
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Throws: An error if the IDs are empty or the process fails to run.
-    func delete(by ids: [String]) async throws {
+    func delete(by ids: [String], path: String?) async throws {
         if ids.isEmpty || ids.allSatisfy({ $0.isEmpty }) {
             throw SimulatorManagerError.invalidInput
         }
-        let arguments = ["simctl", "delete"] + ids
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["delete"] + ids
         try await exec(arguments: arguments)
     }
 
     /// Deletes all unavailable simulators.
+    /// - Parameters:
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Throws: An error if the process fails to run.
-    func deleteUnavailable() async throws {
-        try await exec(arguments: ["simctl", "delete", "unavailable"])
+    func deleteUnavailable(path: String?) async throws {
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["delete", "unavailable"]
+        try await exec(arguments: arguments)
     }
 
     /// Deletes all simulators.
+    /// - Parameters:
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Throws: An error if the process fails to run.
-    func deleteAll() async throws {
-        try await exec(arguments: ["simctl", "delete", "all"])
+    func deleteAll(path: String?) async throws {
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["delete", "all"]
+        try await exec(arguments: arguments)
     }
 
     /// Erases storage of simulators by their IDs.
-    /// - Parameter ids: The IDs of the simulators to erase.
+    /// - Parameters:
+    ///   - ids: The IDs of the simulators to erase.
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Throws: An error if the IDs are empty or the process fails to run.
-    func erase(by ids: [String]) async throws {
+    func erase(by ids: [String], path: String?) async throws {
         if ids.isEmpty || ids.allSatisfy({ $0.isEmpty }) {
             throw SimulatorManagerError.invalidInput
         }
-        let arguments = ["simctl", "erase"] + ids
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["erase"] + ids
         try await exec(arguments: arguments)
     }
 
     /// Erases storage of all simulators.
+    /// - Parameters:
+    ///   - path: The path to the simulators directory. If `nil`, the default path is used.
     /// - Throws: An error if the process fails to run.
-    func eraseAll() async throws {
-        try await exec(arguments: ["simctl", "erase", "all"])
+    func eraseAll(path: String?) async throws {
+        var arguments = argumentsPrefix(path: path)
+        arguments += ["erase", "all"]
+        try await exec(arguments: arguments)
     }
 
     @discardableResult
     private func exec(arguments: [String]) async throws -> String {
-        try await executor.run(Self.url, arguments: arguments)
+        try await executor.run(Self.url, arguments: ["-c", arguments.joined(separator: " ")])
+    }
+
+    private func argumentsPrefix(path: String?) -> [String] {
+        var arguments = ["xcrun", "simctl"]
+        if let path {
+            arguments += ["--set", path]
+        }
+        return arguments
     }
 }
 
@@ -92,7 +148,7 @@ struct SimulatorList: Decodable, Equatable {
 struct Device: Decodable, Equatable {
     let availabilityError: String?
     let dataPath: String
-    let dataPathSize: Int64
+    let dataPathSize: Int64?
     let logPath: String
     let udid: String
     let isAvailable: Bool

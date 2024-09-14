@@ -68,9 +68,9 @@
 		98F3F7C32C18E74800190545 /* ProcessWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessWrapper.swift; sourceTree = "<group>"; };
 		98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnyExecutor+DI.swift"; sourceTree = "<group>"; };
 		98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnySimulatorManager+DI.swift"; sourceTree = "<group>"; };
-		98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnyRuntimesManager+DI.swift"; path = "../../../AnyRuntimesManager+DI.swift"; sourceTree = "<group>"; };
+		98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnyRuntimesManager+DI.swift"; sourceTree = "<group>"; };
 		98F3F7CA2C18E75200190545 /* SimulatorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManager.swift; sourceTree = "<group>"; };
-		98F3F7CB2C18E75200190545 /* RuntimesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RuntimesManager.swift; path = ../../../RuntimesManager.swift; sourceTree = "<group>"; };
+		98F3F7CB2C18E75200190545 /* RuntimesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesManager.swift; sourceTree = "<group>"; };
 		98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnyExecutorMock.swift; sourceTree = "<group>"; };
 		98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManagerTests.swift; sourceTree = "<group>"; };
 		98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesManagerTests.swift; sourceTree = "<group>"; };

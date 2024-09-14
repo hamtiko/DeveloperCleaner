@@ -8,17 +8,48 @@
 import Foundation
 import ComposableArchitecture
 
+enum SimulatorsPath: String, CaseIterable, Identifiable {
+    case `default`
+    case playGround
+    case previews
+    case ibSupport
+    case test
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .default: "Default"
+        case .playGround: "Playground"
+        case .previews: "Previews"
+        case .ibSupport: "IB Support"
+        case .test: "Test"
+        }
+    }
+
+    var path: String? {
+        switch self {
+        case .default: nil
+        case .playGround: "~/Library/Developer/XCPGDevices"
+        case .previews: "~/Library/Developer/Xcode/UserData/Previews/Simulator\\ Devices"
+        case .test: "~/Library/Developer/XCTestDevices"
+        case .ibSupport: "~/Library/Developer/Xcode/UserData/IB\\ Support/Simulator\\ Devices"
+        }
+    }
+}
+
 @Reducer
 struct SimulatorsFeature {
     @ObservableState
     struct State: Equatable {
         var selectedSimulators = Set<Simulator.ID>()
-        var sortOrder: [KeyPathComparator<Simulator>] = [.init(\.name)]
+        var sortOrder: [KeyPathComparator<Simulator>] = [.init(\.storage, order: .reverse)]
         @Presents var confirmationDialog: ConfirmationDialogState<Action.ConfirmationDialog>?
         var simulators: [Simulator] = []
         var deleteDisabled: Bool {
             selectedSimulators.isEmpty
         }
+        var simulatorsPath = SimulatorsPath.default
     }
 
     enum Action: BindableAction {
@@ -48,15 +79,15 @@ struct SimulatorsFeature {
         Reduce { state, action in
             switch action {
             case .task:
-                return .run { send in
-                    let simulatorList = try await simManager.list()
+                return .run { [path = state.simulatorsPath.path] send in
+                    let simulatorList = try await simManager.list(path: path)
                     let simulators = simulatorList.devices.flatMap { os, devices in
                         devices.map {
                             Simulator(
                                 id: $0.udid,
                                 name: $0.name,
                                 osVersion: String(os.split(separator: ".").last ?? ""),
-                                storage: $0.dataPathSize,
+                                storage: $0.dataPathSize ?? 0,
                                 available: $0.isAvailable,
                                 state: $0.state
                             )
@@ -68,23 +99,23 @@ struct SimulatorsFeature {
                 state.simulators = simulators.sorted(using: state.sortOrder[0])
                 return .none
             case .confirmationDialog(.presented(.delete)):
-                return .run { [ids = state.selectedSimulators] send in
-                    try await simManager.delete(by: Array(ids))
+                return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
+                    try await simManager.delete(by: Array(ids), path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.deleteUnavailable)):
-                return .run { send in
-                    try await simManager.deleteUnavailable()
+                return .run { [path = state.simulatorsPath.path] send in
+                    try await simManager.deleteUnavailable(path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.erase)):
-                return .run { [ids = state.selectedSimulators] send in
-                    try await simManager.erase(by: Array(ids))
+                return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
+                    try await simManager.erase(by: Array(ids), path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.eraseAll)):
-                return .run { send in
-                    try await simManager.eraseAll()
+                return .run { [path = state.simulatorsPath.path] send in
+                    try await simManager.eraseAll(path: path)
                     await send(.task)
                 }
             case .deleteTapped:
@@ -113,6 +144,10 @@ struct SimulatorsFeature {
             case .binding(\.sortOrder):
                 state.simulators = state.simulators.sorted(using: state.sortOrder[0])
                 return .none
+            case .binding(\.simulatorsPath):
+                return .run { send in
+                    await send(.task)
+                }
             case .binding:
                 return .none
             case .confirmationDialog:

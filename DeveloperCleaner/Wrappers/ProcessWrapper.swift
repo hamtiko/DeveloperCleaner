@@ -143,6 +143,5 @@ final class ProcessWrapper: AnyExecutor {
     ///   - result: Either the tool’s termination status or, if something went
     ///   wrong, an error indicating what that was.
     ///   - output: Data captured from the tool’s `stdout`.
-
     typealias CompletionHandler = (_ result: Result<Int32, Error>, _ output: Data) -> Void
 }

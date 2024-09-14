@@ -13,7 +13,7 @@ struct RuntimesFeature {
     @ObservableState
     struct State: Equatable {
         var selectedRuntimes = Set<RuntimeEntity.ID>()
-        var sortOrder: [KeyPathComparator<RuntimeEntity>] = [.init(\.name)]
+        var sortOrder: [KeyPathComparator<RuntimeEntity>] = [.init(\.storage, order: .reverse)]
         @Presents var confirmationDialog: ConfirmationDialogState<Action.ConfirmationDialog>?
         var runtimes: [RuntimeEntity] = []
         var deleteDisabled: Bool {
@@ -49,7 +49,7 @@ struct RuntimesFeature {
                     let runtimes = runtimesList.map {
                         RuntimeEntity(
                             id: $0.identifier,
-                            name: $0.platformIdentifier,
+                            name: $0.platformIdentifier.replacingOccurrences(of: "com.apple.platform.", with: ""),
                             version: $0.version,
                             buildVersion: $0.build,
                             platform: $0.platformIdentifier,
