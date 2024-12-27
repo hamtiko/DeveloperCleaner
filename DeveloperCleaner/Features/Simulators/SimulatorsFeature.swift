@@ -50,6 +50,7 @@ struct SimulatorsFeature {
             selectedSimulators.isEmpty
         }
         var simulatorsPath = SimulatorsPath.default
+        var isLoading = false
     }
 
     enum Action: BindableAction {
@@ -79,6 +80,7 @@ struct SimulatorsFeature {
         Reduce { state, action in
             switch action {
             case .task:
+                state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     let simulatorList = try await simManager.list(path: path)
                     let simulators = simulatorList.devices.flatMap { os, devices in
@@ -97,23 +99,28 @@ struct SimulatorsFeature {
                 }
             case .simulatorsLoaded(let simulators):
                 state.simulators = simulators.sorted(using: state.sortOrder[0])
+                state.isLoading = false
                 return .none
             case .confirmationDialog(.presented(.delete)):
+                state.isLoading = true
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.delete(by: Array(ids), path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.deleteUnavailable)):
+                state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.deleteUnavailable(path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.erase)):
+                state.isLoading = true
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.erase(by: Array(ids), path: path)
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.eraseAll)):
+                state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.eraseAll(path: path)
                     await send(.task)

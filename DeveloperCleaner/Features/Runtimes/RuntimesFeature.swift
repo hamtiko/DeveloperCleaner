@@ -19,6 +19,7 @@ struct RuntimesFeature {
         var deleteDisabled: Bool {
             selectedRuntimes.isEmpty
         }
+        var isLoading = false
     }
 
     enum Action: BindableAction {
@@ -45,6 +46,7 @@ struct RuntimesFeature {
         Reduce { state, action in
             switch action {
             case .task:
+                state.isLoading = true
                 return .run { send in
                     let runtimesList = try await runtimesManager.list()
                     let runtimes = await runtimesList.asyncMap {
@@ -65,13 +67,16 @@ struct RuntimesFeature {
                 }
             case .runtimesLoaded(let runtimes):
                 state.runtimes = runtimes.sorted(using: state.sortOrder[0])
+                state.isLoading = false
                 return .none
             case .confirmationDialog(.presented(.deleteTapped)):
+                state.isLoading = true
                 return .run { [ids = state.selectedRuntimes] send in
                     try await runtimesManager.delete(by: Array(ids))
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.deleteAllTapped)):
+                state.isLoading = true
                 return .run { send in
                     try await runtimesManager.deleteAll()
                     await send(.task)
