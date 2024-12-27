@@ -10,6 +10,11 @@
 		980454552C3CA08900DAF065 /* simulators.json in Resources */ = {isa = PBXBuildFile; fileRef = 980454542C3CA08900DAF065 /* simulators.json */; };
 		980454572C3CA3D200DAF065 /* TestsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980454562C3CA3D200DAF065 /* TestsBundle.swift */; };
 		980454592C3CA42000DAF065 /* runtimes.json in Resources */ = {isa = PBXBuildFile; fileRef = 980454582C3CA42000DAF065 /* runtimes.json */; };
+		984FA89B2D1ED1F5006B92BE /* Sequence+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984FA89A2D1ED1F5006B92BE /* Sequence+Extensions.swift */; };
+		98D060E62C91E22200451C04 /* FullDiskScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D060E52C91E21C00451C04 /* FullDiskScanView.swift */; };
+		98D0BAAD2D106B070059852E /* SdkMapping.plist in Resources */ = {isa = PBXBuildFile; fileRef = 98D0BAAC2D106B070059852E /* SdkMapping.plist */; };
+		98D0BAAF2D1070420059852E /* SdkMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D0BAAE2D1070330059852E /* SdkMapping.swift */; };
+		98D0BAB12D1072CE0059852E /* SdkMapping+DI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D0BAB02D1072CE0059852E /* SdkMapping+DI.swift */; };
 		98F3F7972C18E5EF00190545 /* DeveloperCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */; };
 		98F3F7992C18E5EF00190545 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7982C18E5EF00190545 /* ContentView.swift */; };
 		98F3F79B2C18E5F000190545 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98F3F79A2C18E5F000190545 /* Assets.xcassets */; };
@@ -55,6 +60,11 @@
 		980454542C3CA08900DAF065 /* simulators.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = simulators.json; sourceTree = "<group>"; };
 		980454562C3CA3D200DAF065 /* TestsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestsBundle.swift; sourceTree = "<group>"; };
 		980454582C3CA42000DAF065 /* runtimes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = runtimes.json; sourceTree = "<group>"; };
+		984FA89A2D1ED1F5006B92BE /* Sequence+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sequence+Extensions.swift"; sourceTree = "<group>"; };
+		98D060E52C91E21C00451C04 /* FullDiskScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullDiskScanView.swift; sourceTree = "<group>"; };
+		98D0BAAC2D106B070059852E /* SdkMapping.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = SdkMapping.plist; sourceTree = "<group>"; };
+		98D0BAAE2D1070330059852E /* SdkMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SdkMapping.swift; sourceTree = "<group>"; };
+		98D0BAB02D1072CE0059852E /* SdkMapping+DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SdkMapping+DI.swift"; sourceTree = "<group>"; };
 		98F3F7932C18E5EF00190545 /* DeveloperCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeveloperCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperCleanerApp.swift; sourceTree = "<group>"; };
 		98F3F7982C18E5EF00190545 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -109,6 +119,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		984FA8992D1ED1E7006B92BE /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				984FA89A2D1ED1F5006B92BE /* Sequence+Extensions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		98D060E42C91E1F800451C04 /* FullDiskScan */ = {
+			isa = PBXGroup;
+			children = (
+				98D060E52C91E21C00451C04 /* FullDiskScanView.swift */,
+			);
+			path = FullDiskScan;
+			sourceTree = "<group>";
+		};
 		98F3F78A2C18E5EF00190545 = {
 			isa = PBXGroup;
 			children = (
@@ -133,12 +159,14 @@
 		98F3F7952C18E5EF00190545 /* DeveloperCleaner */ = {
 			isa = PBXGroup;
 			children = (
+				984FA8992D1ED1E7006B92BE /* Extensions */,
 				98F3F7C92C18E75200190545 /* DI */,
 				98F3F7CC2C18E75200190545 /* Managers */,
 				98F3F7C42C18E74800190545 /* Wrappers */,
 				98F7768B2C24218E007EC221 /* Features */,
 				98F3F7962C18E5EF00190545 /* DeveloperCleanerApp.swift */,
 				98F3F7982C18E5EF00190545 /* ContentView.swift */,
+				98D0BAAC2D106B070059852E /* SdkMapping.plist */,
 				98F3F79A2C18E5F000190545 /* Assets.xcassets */,
 				98F3F79F2C18E5F000190545 /* DeveloperCleaner.entitlements */,
 				98F3F79C2C18E5F000190545 /* Preview Content */,
@@ -187,6 +215,7 @@
 			children = (
 				98F3F7C62C18E75200190545 /* AnyExecutor+DI.swift */,
 				98F3F7C72C18E75200190545 /* AnySimulatorManager+DI.swift */,
+				98D0BAB02D1072CE0059852E /* SdkMapping+DI.swift */,
 				98F3F7C82C18E75200190545 /* AnyRuntimesManager+DI.swift */,
 			);
 			path = DI;
@@ -195,6 +224,7 @@
 		98F3F7CC2C18E75200190545 /* Managers */ = {
 			isa = PBXGroup;
 			children = (
+				98D0BAAE2D1070330059852E /* SdkMapping.swift */,
 				98F3F7CA2C18E75200190545 /* SimulatorManager.swift */,
 				98F3F7CB2C18E75200190545 /* RuntimesManager.swift */,
 			);
@@ -214,6 +244,7 @@
 		98F7768B2C24218E007EC221 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				98D060E42C91E1F800451C04 /* FullDiskScan */,
 				98F776912C244C85007EC221 /* Runtimes */,
 				98F776902C244C7D007EC221 /* Simulators */,
 			);
@@ -310,7 +341,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					98F3F7922C18E5EF00190545 = {
 						CreatedOnToolsVersion = 16.0;
@@ -353,6 +384,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				98D0BAAD2D106B070059852E /* SdkMapping.plist in Resources */,
 				98F3F79E2C18E5F000190545 /* Preview Assets.xcassets in Resources */,
 				98F3F79B2C18E5F000190545 /* Assets.xcassets in Resources */,
 			);
@@ -441,6 +473,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				984FA89B2D1ED1F5006B92BE /* Sequence+Extensions.swift in Sources */,
+				98D060E62C91E22200451C04 /* FullDiskScanView.swift in Sources */,
 				98F3F7992C18E5EF00190545 /* ContentView.swift in Sources */,
 				98F776972C244F44007EC221 /* RuntimeEntity.swift in Sources */,
 				98F776952C244E5C007EC221 /* RuntimesView.swift in Sources */,
@@ -449,6 +483,8 @@
 				98F776932C244C90007EC221 /* RuntimesFeature.swift in Sources */,
 				98F3F7CE2C18E75200190545 /* RuntimesManager.swift in Sources */,
 				98F7768F2C242D42007EC221 /* SimulatorsView.swift in Sources */,
+				98D0BAB12D1072CE0059852E /* SdkMapping+DI.swift in Sources */,
+				98D0BAAF2D1070420059852E /* SdkMapping.swift in Sources */,
 				98F3F7CF2C18E75200190545 /* AnySimulatorManager+DI.swift in Sources */,
 				98F3F7D02C18E75200190545 /* AnyRuntimesManager+DI.swift in Sources */,
 				98F3F7D12C18E75200190545 /* SimulatorManager.swift in Sources */,
@@ -528,6 +564,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -592,6 +629,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -623,6 +661,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"DeveloperCleaner/Preview Content\"";
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -652,6 +691,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"DeveloperCleaner/Preview Content\"";
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -678,6 +718,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -697,6 +738,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -715,6 +757,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -733,6 +776,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2ZF3AX9T8;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

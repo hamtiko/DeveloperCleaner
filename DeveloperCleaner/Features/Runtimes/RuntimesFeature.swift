@@ -37,6 +37,7 @@ struct RuntimesFeature {
     }
 
     @Dependency(\.runtimesManager) var runtimesManager
+    @Dependency(\.sdkMapping) var sdkMapping
 
     var body: some Reducer<State, Action> {
         BindingReducer()
@@ -46,11 +47,12 @@ struct RuntimesFeature {
             case .task:
                 return .run { send in
                     let runtimesList = try await runtimesManager.list()
-                    let runtimes = runtimesList.map {
-                        RuntimeEntity(
+                    let runtimes = await runtimesList.asyncMap {
+                        let versionSuffix = await sdkMapping.suffix(for: $0.build)
+                        return RuntimeEntity(
                             id: $0.identifier,
                             name: $0.platformIdentifier.replacingOccurrences(of: "com.apple.platform.", with: ""),
-                            version: $0.version,
+                            version: $0.version.appending(" " + versionSuffix),
                             buildVersion: $0.build,
                             platform: $0.platformIdentifier,
                             storage: $0.sizeBytes,
