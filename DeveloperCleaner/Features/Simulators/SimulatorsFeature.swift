@@ -14,6 +14,7 @@ enum SimulatorsPath: String, CaseIterable, Identifiable {
     case previews
     case ibSupport
     case test
+    case rtSupport
 
     var id: Self { self }
 
@@ -24,16 +25,22 @@ enum SimulatorsPath: String, CaseIterable, Identifiable {
         case .previews: "Previews"
         case .ibSupport: "IB Support"
         case .test: "Test"
+        case .rtSupport: "RT Support"
         }
     }
 
     var path: String? {
         switch self {
         case .default: nil
-        case .playGround: "~/Library/Developer/XCPGDevices"
-        case .previews: "~/Library/Developer/Xcode/UserData/Previews/Simulator\\ Devices"
-        case .test: "~/Library/Developer/XCTestDevices"
-        case .ibSupport: "~/Library/Developer/Xcode/UserData/IB\\ Support/Simulator\\ Devices"
+        // ~/Library/Developer/XCPGDevices
+        case .playGround: "playgrounds"
+        // ~/Library/Developer/Xcode/UserData/Previews/Simulator Devices
+        case .previews: "previews"
+        // ~/Library/Developer/XCTestDevices
+        case .test: "test"
+        // ~/Library/Developer/Xcode/UserData/IB\\ Support/Simulator\\ Devices"
+        case .ibSupport: "interfacebuilder"
+        case .rtSupport: "~/Library/Developer/Xcode/UserData/RT\\ Support/Simulator\\ Devices"
         }
     }
 }
@@ -96,6 +103,8 @@ struct SimulatorsFeature {
                         }
                     }
                     await send(.simulatorsLoaded(simulators))
+                } catch: { _, send in
+                    await send(.simulatorsLoaded([]))
                 }
             case .simulatorsLoaded(let simulators):
                 state.simulators = simulators.sorted(using: state.sortOrder[0])
@@ -106,11 +115,15 @@ struct SimulatorsFeature {
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.delete(by: Array(ids), path: path)
                     await send(.task)
+                } catch: { _, send in
+                    await send(.task)
                 }
             case .confirmationDialog(.presented(.deleteUnavailable)):
                 state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.deleteUnavailable(path: path)
+                    await send(.task)
+                } catch: { _, send in
                     await send(.task)
                 }
             case .confirmationDialog(.presented(.erase)):
@@ -118,11 +131,15 @@ struct SimulatorsFeature {
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.erase(by: Array(ids), path: path)
                     await send(.task)
+                } catch: { _, send in
+                    await send(.task)
                 }
             case .confirmationDialog(.presented(.eraseAll)):
                 state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.eraseAll(path: path)
+                    await send(.task)
+                } catch: { _, send in
                     await send(.task)
                 }
             case .deleteTapped:
