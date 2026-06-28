@@ -16,6 +16,7 @@ struct DeveloperCleanerApp: App {
         WindowGroup {
             ContentView()
         }
+        .windowToolbarStyle(.unified)
     }
 }
 

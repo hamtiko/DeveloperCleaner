@@ -8,24 +8,43 @@
 import SwiftUI
 import ComposableArchitecture
 
-struct ContentView: View {
-    var body: some View {
-        TabView {
-            SimulatorsView(
-                store: Store(initialState: SimulatorsFeature.State()) {
-                    SimulatorsFeature()
-                }
-            )
-            .tabItem { Text("Simulators") }
+enum AppTab: Hashable {
+    case simulators
+    case runtimes
+}
 
-            RuntimesView(
-                store: Store(initialState: RuntimesFeature.State()) {
-                    RuntimesFeature()
-                }
-            )
-            .tabItem { Text("Runtimes") }
+struct ContentView: View {
+    @State private var selectedTab: AppTab = .simulators
+
+    var body: some View {
+        Group {
+            switch selectedTab {
+            case .simulators:
+                SimulatorsView(
+                    store: Store(initialState: SimulatorsFeature.State()) {
+                        SimulatorsFeature()
+                    }
+                )
+            case .runtimes:
+                RuntimesView(
+                    store: Store(initialState: RuntimesFeature.State()) {
+                        RuntimesFeature()
+                    }
+                )
+            }
         }
-        .padding()
+        .frame(minWidth: 900, minHeight: 600)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Picker("", selection: $selectedTab) {
+                    Text("Simulators").tag(AppTab.simulators)
+                    Text("Runtimes").tag(AppTab.runtimes)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
     }
 }
 

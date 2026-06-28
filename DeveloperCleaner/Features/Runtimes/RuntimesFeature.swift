@@ -20,6 +20,113 @@ struct RuntimesFeature {
             selectedRuntimes.isEmpty
         }
         var isLoading = false
+
+        var maxStorage: Int64 {
+            runtimes.map(\.storage).max() ?? 0
+        }
+
+        var totalStorage: Int64 {
+            runtimes.reduce(0) { $0 + $1.storage }
+        }
+
+        var selectedStorage: Int64 {
+            runtimes.filter { selectedRuntimes.contains($0.id) }.reduce(0) { $0 + $1.storage }
+        }
+
+        var totalLabel: String {
+            ByteCountFormatter.string(fromByteCount: totalStorage, countStyle: .file)
+        }
+
+        var selectedLabel: String {
+            ByteCountFormatter.string(fromByteCount: selectedStorage, countStyle: .file)
+        }
+
+        var areAllSelected: Bool {
+            !runtimes.isEmpty && selectedRuntimes.count == runtimes.count
+        }
+
+        var unusedRuntimeIDs: Set<String> {
+            let now = Date()
+            let sixMonths: TimeInterval = 60 * 60 * 24 * 180
+
+            return Set(
+                runtimes.filter {
+                    guard let last = $0.lastUsed else { return true }
+                    return now.timeIntervalSince(last) > sixMonths
+                }
+                .map(\.id)
+            )
+        }
+
+        var betaRuntimeIDs: Set<String> {
+            Set(runtimes.filter { $0.version.lowercased().contains("beta") }.map(\.id))
+        }
+
+        var diskImageRuntimeIDs: Set<String> {
+            Set(runtimes.filter { $0.kind.lowercased().contains("disk image") }.map(\.id))
+        }
+
+        var unusedCount: Int { unusedRuntimeIDs.count }
+        var betaCount: Int { betaRuntimeIDs.count }
+        var diskImageCount: Int { diskImageRuntimeIDs.count }
+
+        var isUnusedChipActive: Bool {
+            let ids = unusedRuntimeIDs
+            return !ids.isEmpty && ids.isSubset(of: selectedRuntimes)
+        }
+
+        var isBetaChipActive: Bool {
+            let ids = betaRuntimeIDs
+            return !ids.isEmpty && ids.isSubset(of: selectedRuntimes)
+        }
+
+        var isDiskImageChipActive: Bool {
+            let ids = diskImageRuntimeIDs
+            return !ids.isEmpty && ids.isSubset(of: selectedRuntimes)
+        }
+
+        struct VersionBreakdownItem: Equatable {
+            let os: String
+            let storage: Int64
+            let pct: Double
+            var label: String {
+                ByteCountFormatter.string(fromByteCount: storage, countStyle: .file)
+            }
+        }
+
+        var versionBreakdown: [VersionBreakdownItem] {
+            let groups = Dictionary(
+                grouping: runtimes,
+                by: { runtime -> String in
+                    let majorVersion =
+                        runtime.version.split(separator: ".").first.map(String.init)
+                        ?? runtime.version
+                    let lowercasedName = runtime.name.lowercased()
+                    let platformName: String
+                    if lowercasedName.contains("xr") {
+                        platformName = "xrOS"
+                    } else if lowercasedName.contains("watch") {
+                        platformName = "watchOS"
+                    } else if lowercasedName.contains("tv") {
+                        platformName = "tvOS"
+                    } else {
+                        platformName = "iOS"
+                    }
+                    return "\(platformName) \(majorVersion)"
+                }
+            )
+            .mapValues { $0.reduce(Int64(0)) { $0 + $1.storage } }
+            let sorted = groups.sorted { $0.value > $1.value }
+            let max = sorted.first?.value ?? 0
+            guard max > 0 else { return [] }
+            return sorted.prefix(5).map { key, value in
+                VersionBreakdownItem(
+                    os: key,
+                    storage: value,
+                    pct: Swift.max(4, Double(value) / Double(max) * 100)
+                )
+            }
+        }
     }
 
     enum Action: BindableAction {
@@ -28,6 +135,11 @@ struct RuntimesFeature {
         case confirmationDialog(PresentationAction<ConfirmationDialog>)
         case deleteTapped
         case deleteAllTapped
+        case toggleSelection(String)
+        case toggleSelectAll
+        case quickSelectUnused
+        case quickSelectBeta
+        case quickSelectDiskImage
         case binding(BindingAction<State>)
 
         @CasePathable
@@ -103,6 +215,44 @@ struct RuntimesFeature {
                     ButtonState(role: .destructive, action: .deleteAllTapped) {
                         TextState("Yes")
                     }
+                }
+                return .none
+            case .toggleSelection(let id):
+                if state.selectedRuntimes.contains(id) {
+                    state.selectedRuntimes.remove(id)
+                } else {
+                    state.selectedRuntimes.insert(id)
+                }
+                return .none
+            case .toggleSelectAll:
+                if state.areAllSelected {
+                    state.selectedRuntimes.removeAll()
+                } else {
+                    state.selectedRuntimes = Set(state.runtimes.map(\.id))
+                }
+                return .none
+            case .quickSelectUnused:
+                let ids = state.unusedRuntimeIDs
+                if ids.isSubset(of: state.selectedRuntimes) {
+                    state.selectedRuntimes.subtract(ids)
+                } else {
+                    state.selectedRuntimes.formUnion(ids)
+                }
+                return .none
+            case .quickSelectBeta:
+                let ids = state.betaRuntimeIDs
+                if ids.isSubset(of: state.selectedRuntimes) {
+                    state.selectedRuntimes.subtract(ids)
+                } else {
+                    state.selectedRuntimes.formUnion(ids)
+                }
+                return .none
+            case .quickSelectDiskImage:
+                let ids = state.diskImageRuntimeIDs
+                if ids.isSubset(of: state.selectedRuntimes) {
+                    state.selectedRuntimes.subtract(ids)
+                } else {
+                    state.selectedRuntimes.formUnion(ids)
                 }
                 return .none
             case .binding(\.sortOrder):

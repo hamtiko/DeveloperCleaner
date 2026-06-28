@@ -58,6 +58,81 @@ struct SimulatorsFeature {
         }
         var simulatorsPath = SimulatorsPath.default
         var isLoading = false
+
+        var maxStorage: Int64 {
+            simulators.map(\.storage).max() ?? 0
+        }
+
+        var totalStorage: Int64 {
+            simulators.reduce(0) { $0 + $1.storage }
+        }
+
+        var selectedStorage: Int64 {
+            simulators.filter { selectedSimulators.contains($0.id) }.reduce(0) { $0 + $1.storage }
+        }
+
+        var totalLabel: String {
+            ByteCountFormatter.string(fromByteCount: totalStorage, countStyle: .file)
+        }
+
+        var selectedLabel: String {
+            ByteCountFormatter.string(fromByteCount: selectedStorage, countStyle: .file)
+        }
+
+        var unavailableCount: Int {
+            simulators.filter { !$0.available }.count
+        }
+
+        var tinyCount: Int {
+            simulators.filter { $0.storage < 100 * 1024 * 1024 }.count
+        }
+
+        var iOS17Count: Int {
+            simulators.filter { $0.osVersion.hasPrefix("17") }.count
+        }
+
+        var isUnavailableChipActive: Bool {
+            let ids = Set(simulators.filter { !$0.available }.map(\.id))
+            return !ids.isEmpty && ids.isSubset(of: selectedSimulators)
+        }
+
+        var isTinyChipActive: Bool {
+            let ids = Set(simulators.filter { $0.storage < 100 * 1024 * 1024 }.map(\.id))
+            return !ids.isEmpty && ids.isSubset(of: selectedSimulators)
+        }
+
+        var isiOS17ChipActive: Bool {
+            let ids = Set(simulators.filter { $0.osVersion.hasPrefix("17") }.map(\.id))
+            return !ids.isEmpty && ids.isSubset(of: selectedSimulators)
+        }
+
+        var areAllSelected: Bool {
+            !simulators.isEmpty && selectedSimulators.count == simulators.count
+        }
+
+        struct OSBreakdownItem: Equatable {
+            let os: String
+            let storage: Int64
+            let pct: Double
+            var label: String {
+                ByteCountFormatter.string(fromByteCount: storage, countStyle: .file)
+            }
+        }
+
+        var osBreakdown: [OSBreakdownItem] {
+            let groups = Dictionary(grouping: simulators, by: { "iOS \($0.osVersion)" })
+                .mapValues { $0.reduce(Int64(0)) { $0 + $1.storage } }
+            let sorted = groups.sorted { $0.value > $1.value }
+            let max = sorted.first?.value ?? 0
+            guard max > 0 else { return [] }
+            return sorted.prefix(5).map { key, value in
+                OSBreakdownItem(
+                    os: key,
+                    storage: value,
+                    pct: Swift.max(4, Double(value) / Double(max) * 100)
+                )
+            }
+        }
     }
 
     enum Action: BindableAction {
@@ -68,6 +143,11 @@ struct SimulatorsFeature {
         case deleteUnavailableTapped
         case eraseTapped
         case eraseAllTapped
+        case toggleSelection(String)
+        case toggleSelectAll
+        case quickSelectUnavailable
+        case quickSelectTiny
+        case quickSelectiOS17
         case binding(BindingAction<State>)
 
         @CasePathable
@@ -164,6 +244,44 @@ struct SimulatorsFeature {
                     with: "Are you sure to erase all simulators?",
                     and: .eraseAll
                 )
+                return .none
+            case .toggleSelection(let id):
+                if state.selectedSimulators.contains(id) {
+                    state.selectedSimulators.remove(id)
+                } else {
+                    state.selectedSimulators.insert(id)
+                }
+                return .none
+            case .toggleSelectAll:
+                if state.areAllSelected {
+                    state.selectedSimulators.removeAll()
+                } else {
+                    state.selectedSimulators = Set(state.simulators.map(\.id))
+                }
+                return .none
+            case .quickSelectUnavailable:
+                let ids = Set(state.simulators.filter { !$0.available }.map(\.id))
+                if ids.isSubset(of: state.selectedSimulators) {
+                    state.selectedSimulators.subtract(ids)
+                } else {
+                    state.selectedSimulators.formUnion(ids)
+                }
+                return .none
+            case .quickSelectTiny:
+                let ids = Set(state.simulators.filter { $0.storage < 100 * 1024 * 1024 }.map(\.id))
+                if ids.isSubset(of: state.selectedSimulators) {
+                    state.selectedSimulators.subtract(ids)
+                } else {
+                    state.selectedSimulators.formUnion(ids)
+                }
+                return .none
+            case .quickSelectiOS17:
+                let ids = Set(state.simulators.filter { $0.osVersion.hasPrefix("17") }.map(\.id))
+                if ids.isSubset(of: state.selectedSimulators) {
+                    state.selectedSimulators.subtract(ids)
+                } else {
+                    state.selectedSimulators.formUnion(ids)
+                }
                 return .none
             case .binding(\.sortOrder):
                 state.simulators = state.simulators.sorted(using: state.sortOrder[0])
