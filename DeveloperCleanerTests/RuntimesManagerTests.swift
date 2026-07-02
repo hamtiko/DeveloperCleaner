@@ -106,9 +106,9 @@ struct RuntimesManagerTests {
     }
 
     /// Builds the arguments the executor is expected to receive. The manager runs everything through
-    /// `/bin/zsh -c "xcrun <command>"`, so the executor receives a single joined shell command string.
+    /// `/bin/zsh -c "xcrun simctl <command>"`, so the executor receives a single joined shell command string.
     private func expectedArguments(_ command: [String]) -> [String] {
-        ["-c", "xcrun " + command.joined(separator: " ")]
+        ["-c", "xcrun simctl " + command.joined(separator: " ")]
     }
 
     private static let validJson = try! String(
