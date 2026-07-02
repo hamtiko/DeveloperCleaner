@@ -30,7 +30,7 @@ struct RuntimesManagerTests {
         let output = try await sut.list()
 
         #expect(output.count == 2)
-        #expect(mockExecutor.receivedArguments == ["simctl", "runtime", "list", "-j"])
+        #expect(mockExecutor.receivedArguments == expectedArguments(["runtime", "list", "-j"]))
     }
 
     @Test func listFailure() async throws {
@@ -54,7 +54,7 @@ struct RuntimesManagerTests {
 
         try await sut.delete(by: [runtimeIdToDelete])
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "runtime", "delete", runtimeIdToDelete])
+        #expect(mockExecutor.receivedArguments == expectedArguments(["runtime", "delete", runtimeIdToDelete]))
     }
 
     @Test func multipleDeleteSuccess() async throws {
@@ -64,9 +64,9 @@ struct RuntimesManagerTests {
 
         try await sut.delete(by: [runtimeIdToDelete1, runtimeIdToDelete2])
 
-        let expectedArguments = ["simctl", "runtime", "delete", runtimeIdToDelete1, runtimeIdToDelete2]
+        let expected = expectedArguments(["runtime", "delete", runtimeIdToDelete1, runtimeIdToDelete2])
 
-        #expect(mockExecutor.receivedArguments == expectedArguments)
+        #expect(mockExecutor.receivedArguments == expected)
     }
 
     @Test func deleteEmptyId() async throws {
@@ -90,7 +90,7 @@ struct RuntimesManagerTests {
 
         try await sut.deleteAll()
 
-        #expect(mockExecutor.receivedArguments == ["simctl", "runtime", "delete", "all"])
+        #expect(mockExecutor.receivedArguments == expectedArguments(["runtime", "delete", "all"]))
     }
 
     @Test func deleteAllFailure() async throws {
@@ -103,6 +103,12 @@ struct RuntimesManagerTests {
 
     enum CustomExecutableError: Error {
         case customError
+    }
+
+    /// Builds the arguments the executor is expected to receive. The manager runs everything through
+    /// `/bin/zsh -c "xcrun <command>"`, so the executor receives a single joined shell command string.
+    private func expectedArguments(_ command: [String]) -> [String] {
+        ["-c", "xcrun " + command.joined(separator: " ")]
     }
 
     private static let validJson = try! String(

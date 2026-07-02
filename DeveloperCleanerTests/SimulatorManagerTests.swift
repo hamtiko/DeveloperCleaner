@@ -29,7 +29,7 @@ struct SimulatorManagerTests {
         mockExecutor.output = Self.validJson
 
         let output = try await sut.list(path: path)
-        let expectedArguments = argumentsPrefix(path: path) + ["list", "devices", "-j"]
+        let expectedArguments = expectedShellArguments(path: path, command: ["list", "devices", "-j"])
 
         #expect(output.devices.count == 2)
         #expect(mockExecutor.receivedArguments == expectedArguments)
@@ -57,7 +57,7 @@ struct SimulatorManagerTests {
 
         try await sut.delete(by: [simIdToDelete], path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["delete", simIdToDelete]
+        let expectedArguments = expectedShellArguments(path: path, command: ["delete", simIdToDelete])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -69,7 +69,7 @@ struct SimulatorManagerTests {
 
         try await sut.delete(by: [simIdToDelete1, simIdToDelete2], path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["delete", simIdToDelete1, simIdToDelete2]
+        let expectedArguments = expectedShellArguments(path: path, command: ["delete", simIdToDelete1, simIdToDelete2])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -105,7 +105,7 @@ struct SimulatorManagerTests {
 
         try await sut.deleteUnavailable(path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["delete", "unavailable"]
+        let expectedArguments = expectedShellArguments(path: path, command: ["delete", "unavailable"])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -124,7 +124,7 @@ struct SimulatorManagerTests {
 
         try await sut.deleteAll(path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["delete", "all"]
+        let expectedArguments = expectedShellArguments(path: path, command: ["delete", "all"])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -144,7 +144,7 @@ struct SimulatorManagerTests {
 
         try await sut.erase(by: [simIdToErase], path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["erase", simIdToErase]
+        let expectedArguments = expectedShellArguments(path: path, command: ["erase", simIdToErase])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -157,7 +157,7 @@ struct SimulatorManagerTests {
 
         try await sut.erase(by: [simIdToErase1, simIdToErase2], path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["erase", simIdToErase1, simIdToErase2]
+        let expectedArguments = expectedShellArguments(path: path, command: ["erase", simIdToErase1, simIdToErase2])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -193,7 +193,7 @@ struct SimulatorManagerTests {
 
         try await sut.eraseAll(path: path)
 
-        let expectedArguments = argumentsPrefix(path: path) + ["erase", "all"]
+        let expectedArguments = expectedShellArguments(path: path, command: ["erase", "all"])
 
         #expect(mockExecutor.receivedArguments == expectedArguments)
     }
@@ -215,11 +215,14 @@ struct SimulatorManagerTests {
         encoding: .utf8
     )
 
-    private func argumentsPrefix(path: String?) -> [String] {
-        var arguments = ["simctl"]
+    /// Builds the arguments the executor is expected to receive. The manager runs everything through
+    /// `/bin/zsh -c "<command>"`, so the executor receives a single joined shell command string.
+    private func expectedShellArguments(path: String?, command: [String]) -> [String] {
+        var parts = ["xcrun", "simctl"]
         if let path {
-            arguments += ["--set", path]
+            parts += ["--set", path]
         }
-        return arguments
+        parts += command
+        return ["-c", parts.joined(separator: " ")]
     }
 }
