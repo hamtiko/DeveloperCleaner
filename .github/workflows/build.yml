@@ -34,6 +34,12 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Trust Swift package macros
+        run: |
+          # Package macros (TCA, swift-dependencies, swift-perception, etc.) are
+          # blocked in non-interactive CI unless fingerprint validation is skipped.
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
       - name: Cache Swift Package Manager dependencies
         uses: actions/cache@v4
         with:
@@ -57,6 +63,7 @@ jobs:
             -scheme "$SCHEME" \
             -destination 'platform=macOS' \
             -resultBundlePath TestResults.xcresult \
+            -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Upload test results
