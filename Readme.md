@@ -12,6 +12,14 @@
 - Delete or erase simulators to free up space
 - Delete unavailable simulators to optimize storage
 - Delete runtimes to remove unused resources
+- **Manage, erase, or delete simulators that Xcode creates under the hood** — such as those spun up for Swift Playgrounds, SwiftUI Previews, and Interface Builder support. These hidden simulators are **not** listed in Xcode's own **Devices and Simulators** window, so Developer Cleaner gives you visibility and control over storage they consume that would otherwise be impossible to reclaim through Xcode alone.
+
+## Safe & Native by Design
+
+Developer Cleaner is built to be safe and non-invasive:
+
+- **No disk access required.** The app does not scan, read, or write to your file system directly, so it never needs Full Disk Access or any special file permissions.
+- **Uses the native `xcrun` command.** All erase and delete operations are performed through Apple's official `xcrun simctl` command-line tooling. This is the same native, first-party mechanism Xcode uses under the hood, ensuring simulators and runtimes are removed cleanly and safely — no manual file deletion or risky workarounds.
 
 ## Requirements
 
