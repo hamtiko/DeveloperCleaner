@@ -54,9 +54,11 @@ Developer Cleaner is intentionally non‑invasive:
 ### Option 1: Download from Releases
 
 1. Open the [Releases](https://github.com/hamtiko/DeveloperCleaner/releases) page.
-2. Download the latest `.zip` containing the `.app`.
-3. Unzip it and move `Developer Cleaner.app` to your **Applications** folder.
-4. On first launch, macOS may warn that the app is from an unidentified developer.
+2. Download the latest build. Two formats are provided:
+   - **`.dmg`** – open it and drag **Developer Cleaner** into your **Applications** folder.
+   - **`.zip`** – unzip it and move **Developer Cleaner.app** to your **Applications** folder.
+3. On first launch, macOS may warn that the app is from an unidentified developer, because
+   these builds are not yet signed or notarized by Apple.
    - To allow it, open **System Settings ▸ Privacy & Security**, scroll to the security notice, and click **Open Anyway**.
 
 ### Option 2: Build from Source
