@@ -52,6 +52,7 @@ struct SimulatorsFeature {
         var selectedSimulators = Set<Simulator.ID>()
         var sortOrder: [KeyPathComparator<Simulator>] = [.init(\.storage, order: .reverse)]
         @Presents var confirmationDialog: ConfirmationDialogState<Action.ConfirmationDialog>?
+        @Presents var alert: AlertState<Action.Alert>?
         var simulators: [Simulator] = []
         var deleteDisabled: Bool {
             selectedSimulators.isEmpty
@@ -138,7 +139,9 @@ struct SimulatorsFeature {
     enum Action: BindableAction {
         case task
         case simulatorsLoaded([Simulator])
+        case operationFailed(String)
         case confirmationDialog(PresentationAction<ConfirmationDialog>)
+        case alert(PresentationAction<Alert>)
         case deleteTapped
         case deleteUnavailableTapped
         case eraseTapped
@@ -157,6 +160,9 @@ struct SimulatorsFeature {
             case erase
             case eraseAll
         }
+
+        @CasePathable
+        enum Alert: Equatable {}
     }
 
     @Dependency(\.simManager) var simManager
@@ -190,37 +196,45 @@ struct SimulatorsFeature {
                 state.simulators = simulators.sorted(using: state.sortOrder[0])
                 state.isLoading = false
                 return .none
+            case .operationFailed(let message):
+                state.isLoading = false
+                state.alert = Self.failureAlert(message: message)
+                // Reload so the list reflects the actual on-disk state after the
+                // (possibly partial) operation.
+                return .run { send in
+                    await send(.task)
+                }
             case .confirmationDialog(.presented(.delete)):
                 state.isLoading = true
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.delete(by: Array(ids), path: path)
                     await send(.task)
-                } catch: { _, send in
-                    await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .confirmationDialog(.presented(.deleteUnavailable)):
                 state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.deleteUnavailable(path: path)
                     await send(.task)
-                } catch: { _, send in
-                    await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .confirmationDialog(.presented(.erase)):
                 state.isLoading = true
                 return .run { [ids = state.selectedSimulators, path = state.simulatorsPath.path] send in
                     try await simManager.erase(by: Array(ids), path: path)
                     await send(.task)
-                } catch: { _, send in
-                    await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .confirmationDialog(.presented(.eraseAll)):
                 state.isLoading = true
                 return .run { [path = state.simulatorsPath.path] send in
                     try await simManager.eraseAll(path: path)
                     await send(.task)
-                } catch: { _, send in
-                    await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .deleteTapped:
                 state.confirmationDialog = confirmationDialogState(with: "Are you sure?", and: .delete)
@@ -294,9 +308,24 @@ struct SimulatorsFeature {
                 return .none
             case .confirmationDialog:
                 return .none
+            case .alert:
+                return .none
             }
         }
         .ifLet(\.$confirmationDialog, action: \.confirmationDialog)
+        .ifLet(\.$alert, action: \.alert)
+    }
+
+    private static func failureAlert(message: String) -> AlertState<Action.Alert> {
+        AlertState {
+            TextState("Operation Failed")
+        } actions: {
+            ButtonState(role: .cancel) {
+                TextState("OK")
+            }
+        } message: {
+            TextState(message)
+        }
     }
 
     private func confirmationDialogState(

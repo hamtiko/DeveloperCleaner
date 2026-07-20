@@ -101,6 +101,35 @@ struct RuntimesManagerTests {
         }
     }
 
+    /// A non-zero `simctl runtime` exit is surfaced by the executor as a
+    /// `ProcessExecutionError`; the manager must propagate it rather than
+    /// treat the command as a success.
+    @Test func deletePropagatesNonZeroExit() async throws {
+        let processError = ProcessExecutionError(
+            terminationStatus: 1,
+            standardError: "The runtime could not be deleted because it is in use.\n",
+            standardOutput: ""
+        )
+        mockExecutor.error = processError
+
+        await #expect(throws: processError) {
+            try await sut.delete(by: [UUID().uuidString])
+        }
+    }
+
+    @Test func deleteAllPropagatesNonZeroExit() async throws {
+        let processError = ProcessExecutionError(
+            terminationStatus: 70,
+            standardError: "An error was encountered processing the command.\n",
+            standardOutput: ""
+        )
+        mockExecutor.error = processError
+
+        await #expect(throws: processError) {
+            try await sut.deleteAll()
+        }
+    }
+
     enum CustomExecutableError: Error {
         case customError
     }
