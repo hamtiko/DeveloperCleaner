@@ -83,6 +83,47 @@ struct SimulatorManagerTests {
         }
     }
 
+    /// A non-zero `simctl` exit is surfaced by the executor as a `ProcessExecutionError`;
+    /// the manager must propagate it rather than treat the command as a success.
+    @Test func deletePropagatesNonZeroExit() async throws {
+        let processError = ProcessExecutionError(
+            terminationStatus: 164,
+            standardError: "Unable to delete the device because it is booted.\n",
+            standardOutput: ""
+        )
+        mockExecutor.error = processError
+
+        await #expect(throws: processError) {
+            try await sut.delete(by: [UUID().uuidString])
+        }
+    }
+
+    @Test func erasePropagatesNonZeroExit() async throws {
+        let processError = ProcessExecutionError(
+            terminationStatus: 1,
+            standardError: "Invalid device: bogus-udid\n",
+            standardOutput: ""
+        )
+        mockExecutor.error = processError
+
+        await #expect(throws: processError) {
+            try await sut.erase(by: [UUID().uuidString])
+        }
+    }
+
+    @Test func deleteUnavailablePropagatesNonZeroExit() async throws {
+        let processError = ProcessExecutionError(
+            terminationStatus: 1,
+            standardError: "An error was encountered.\n",
+            standardOutput: ""
+        )
+        mockExecutor.error = processError
+
+        await #expect(throws: processError) {
+            try await sut.deleteUnavailable()
+        }
+    }
+
     @Test func deleteEmptyId() async throws {
         mockExecutor.output = ""
 

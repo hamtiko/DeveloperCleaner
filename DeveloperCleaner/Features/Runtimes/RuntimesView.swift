@@ -34,6 +34,7 @@ struct RuntimesView: View {
             }
         }
         .confirmationDialog($store.scope(state: \.confirmationDialog, action: \.confirmationDialog))
+        .alert($store.scope(state: \.alert, action: \.alert))
         .task { store.send(.task) }
     }
 

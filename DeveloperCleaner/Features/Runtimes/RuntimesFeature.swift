@@ -15,6 +15,7 @@ struct RuntimesFeature {
         var selectedRuntimes = Set<RuntimeEntity.ID>()
         var sortOrder: [KeyPathComparator<RuntimeEntity>] = [.init(\.storage, order: .reverse)]
         @Presents var confirmationDialog: ConfirmationDialogState<Action.ConfirmationDialog>?
+        @Presents var alert: AlertState<Action.Alert>?
         var runtimes: [RuntimeEntity] = []
         var deleteDisabled: Bool {
             selectedRuntimes.isEmpty
@@ -132,7 +133,9 @@ struct RuntimesFeature {
     enum Action: BindableAction {
         case task
         case runtimesLoaded([RuntimeEntity])
+        case operationFailed(String)
         case confirmationDialog(PresentationAction<ConfirmationDialog>)
+        case alert(PresentationAction<Alert>)
         case deleteTapped
         case deleteAllTapped
         case toggleSelection(String)
@@ -147,6 +150,9 @@ struct RuntimesFeature {
             case deleteTapped
             case deleteAllTapped
         }
+
+        @CasePathable
+        enum Alert: Equatable {}
     }
 
     @Dependency(\.runtimesManager) var runtimesManager
@@ -181,17 +187,29 @@ struct RuntimesFeature {
                 state.runtimes = runtimes.sorted(using: state.sortOrder[0])
                 state.isLoading = false
                 return .none
+            case .operationFailed(let message):
+                state.isLoading = false
+                state.alert = Self.failureAlert(message: message)
+                // Reload so the list reflects the actual state after the
+                // (possibly partial) operation.
+                return .run { send in
+                    await send(.task)
+                }
             case .confirmationDialog(.presented(.deleteTapped)):
                 state.isLoading = true
                 return .run { [ids = state.selectedRuntimes] send in
                     try await runtimesManager.delete(by: Array(ids))
                     await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .confirmationDialog(.presented(.deleteAllTapped)):
                 state.isLoading = true
                 return .run { send in
                     try await runtimesManager.deleteAll()
                     await send(.task)
+                } catch: { error, send in
+                    await send(.operationFailed(error.localizedDescription))
                 }
             case .deleteTapped:
                 state.confirmationDialog = ConfirmationDialogState {
@@ -262,8 +280,23 @@ struct RuntimesFeature {
                 return .none
             case .confirmationDialog:
                 return .none
+            case .alert:
+                return .none
             }
         }
         .ifLet(\.$confirmationDialog, action: \.confirmationDialog)
+        .ifLet(\.$alert, action: \.alert)
+    }
+
+    private static func failureAlert(message: String) -> AlertState<Action.Alert> {
+        AlertState {
+            TextState("Operation Failed")
+        } actions: {
+            ButtonState(role: .cancel) {
+                TextState("OK")
+            }
+        } message: {
+            TextState(message)
+        }
     }
 }

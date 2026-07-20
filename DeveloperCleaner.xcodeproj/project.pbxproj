@@ -31,6 +31,7 @@
 		98F3F7D92C18E80F00190545 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 98F3F7D82C18E80F00190545 /* ComposableArchitecture */; };
 		98F3F7DB2C19791F00190545 /* SimulatorManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */; };
 		98F3F7DD2C1C0ADC00190545 /* RuntimesManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */; };
+		98F3F7DF2C1C0ADC00190545 /* ProcessWrapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F3F7DE2C1C0ADC00190545 /* ProcessWrapperTests.swift */; };
 		98F7768D2C2421B8007EC221 /* SimulatorsFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F7768C2C2421B8007EC221 /* SimulatorsFeature.swift */; };
 		98F7768F2C242D42007EC221 /* SimulatorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F7768E2C242D42007EC221 /* SimulatorsView.swift */; };
 		98F776932C244C90007EC221 /* RuntimesFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F776922C244C90007EC221 /* RuntimesFeature.swift */; };
@@ -84,6 +85,7 @@
 		98F3F7D22C18E75E00190545 /* AnyExecutorMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnyExecutorMock.swift; sourceTree = "<group>"; };
 		98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorManagerTests.swift; sourceTree = "<group>"; };
 		98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimesManagerTests.swift; sourceTree = "<group>"; };
+		98F3F7DE2C1C0ADC00190545 /* ProcessWrapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessWrapperTests.swift; sourceTree = "<group>"; };
 		98F3F7DE2C1C0D6600190545 /* UnitTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = UnitTestPlan.xctestplan; path = DeveloperCleanerTests/UnitTestPlan.xctestplan; sourceTree = "<group>"; };
 		98F7768C2C2421B8007EC221 /* SimulatorsFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorsFeature.swift; sourceTree = "<group>"; };
 		98F7768E2C242D42007EC221 /* SimulatorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorsView.swift; sourceTree = "<group>"; };
@@ -189,6 +191,7 @@
 				980454562C3CA3D200DAF065 /* TestsBundle.swift */,
 				98F3F7DA2C19791F00190545 /* SimulatorManagerTests.swift */,
 				98F3F7DC2C1C0ADC00190545 /* RuntimesManagerTests.swift */,
+				98F3F7DE2C1C0ADC00190545 /* ProcessWrapperTests.swift */,
 			);
 			path = DeveloperCleanerTests;
 			sourceTree = "<group>";
@@ -502,6 +505,7 @@
 				980454572C3CA3D200DAF065 /* TestsBundle.swift in Sources */,
 				98F3F7D42C18E75E00190545 /* AnyExecutorMock.swift in Sources */,
 				98F3F7DD2C1C0ADC00190545 /* RuntimesManagerTests.swift in Sources */,
+				98F3F7DF2C1C0ADC00190545 /* ProcessWrapperTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
