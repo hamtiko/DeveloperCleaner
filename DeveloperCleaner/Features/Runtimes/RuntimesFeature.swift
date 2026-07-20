@@ -182,6 +182,8 @@ struct RuntimesFeature {
                         )
                     }
                     await send(.runtimesLoaded(runtimes))
+                } catch: { _, send in
+                    await send(.runtimesLoaded([]))
                 }
             case .runtimesLoaded(let runtimes):
                 state.runtimes = runtimes.sorted(using: state.sortOrder[0])
@@ -225,7 +227,7 @@ struct RuntimesFeature {
                 return .none
             case .deleteAllTapped:
                 state.confirmationDialog = ConfirmationDialogState {
-                    TextState("Are you sure to delete all unavailable simulators?")
+                    TextState("Are you sure you want to delete all runtimes?")
                 } actions: {
                     ButtonState(role: .cancel) {
                         TextState("Cancel")
